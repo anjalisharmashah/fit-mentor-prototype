@@ -15,6 +15,7 @@ for (let s = MIN_SCALE; s <= MAX_SCALE; s += SCALE_STEP) SCALES.push(s);
 
 // Meals saved from the AI chat live beside the built-in recipes, so the week, portions and
 // grocery list treat them the same way. Only meals that passed checkReply() get here.
+// The user's own recipes also join the meal ideas and "Plan my week".
 let savedMeals = [];
 export function setSavedMeals(list) {
   savedMeals = (list ?? []).filter((r) => r?.items && Object.keys(r.items).every((id) => Object.hasOwn(INGREDIENTS, id)));
@@ -50,12 +51,21 @@ export const tokens = (text) => text.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').
 export const within = (a, b) => a.length > 0 && a.every((t) => b.includes(t));
 const same = (a, b) => within(a, b) && within(b, a);
 
-const NAMES = Object.entries(INGREDIENTS).map(([id, ing]) => ({
+const listNames = () => Object.entries(INGREDIENTS).map(([id, ing]) => ({
   id,
   pantry: ing.section === 'pantry',
   names: [ing.name, ...(ing.words ?? [])].map(tokens),
   hidden: (ing.mayContain ?? []).map(tokens),
 }));
+let NAMES = listNames();
+
+// Ingredients the user added themselves join the same table, so every allergy, diet and
+// nutrition rule covers them without any special cases.
+export function setOwnIngredients(list) {
+  for (const id of Object.keys(INGREDIENTS)) if (INGREDIENTS[id].own) delete INGREDIENTS[id];
+  for (const { id, ...ing } of list ?? []) if (/^my-[a-z0-9]+$/.test(id)) INGREDIENTS[id] = { ...ing, own: true };
+  NAMES = listNames();
+}
 
 export function splitTerms(text) {
   return (text ?? '').split(/[,;\n/&]+|\band\b/i).map((t) => t.trim())
@@ -126,8 +136,9 @@ export function parseFridge(text) {
 
 const DIET_KINDS = {
   vegan: ['plant'],
-  vegetarian: ['plant', 'dairy'],
-  eggetarian: ['plant', 'dairy', 'egg'],
+  vegetarian: ['plant', 'dairy', 'honey'],
+  eggetarian: ['plant', 'dairy', 'honey', 'egg'],
+  halal: ['plant', 'dairy', 'honey', 'egg', 'meat', 'fish', 'shellfish'], // everything except pork and alcohol
 };
 
 // Everything the user's preferences rule out, plus words we could not recognise.
@@ -155,7 +166,9 @@ export function isAllowed(recipe, rules) {
     && (!rules.kinds || rules.kinds.includes(INGREDIENTS[id].kind ?? 'plant')));
 }
 
-export const allowedRecipes = (rules, slot = null) => RECIPES
+export const allRecipes = () => [...RECIPES, ...savedMeals.filter((r) => r.source === 'own')];
+
+export const allowedRecipes = (rules, slot = null) => allRecipes()
   .filter((r) => (!slot || r.slots.includes(slot)) && isAllowed(r, rules));
 
 // The most protein for the calories, from lunches and dinners this person can eat.

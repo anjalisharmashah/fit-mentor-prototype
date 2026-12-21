@@ -18,7 +18,7 @@ export const SECTIONS = {
   pantry: '🧂 Pantry basics',
 };
 
-// kind: meat | fish | shellfish | dairy | egg | plant (default)
+// kind: meat | pork | fish | shellfish | dairy | egg | honey | plant (default)
 // each: grams in one item, so the list can say "3 onions" instead of "330 g"
 // words: other names people use. mayContain: possible hidden parts of a mixed product.
 export const INGREDIENTS = {
@@ -42,20 +42,38 @@ export const INGREDIENTS = {
   lemon: { name: 'Lemons', section: 'produce', per100: [29, 1.1, 9.3, 0.3, 2.8], each: 60 },
   banana: { name: 'Bananas', section: 'produce', per100: [89, 1.1, 22.8, 0.3, 2.6], each: 120 },
   apple: { name: 'Apples', section: 'produce', per100: [52, 0.3, 13.8, 0.2, 2.4], each: 150 },
+  courgette: { name: 'Courgette', section: 'produce', per100: [17, 1.2, 3.1, 0.3, 1], each: 200, words: ['zucchini'] },
+  eggplant: { name: 'Aubergine', section: 'produce', per100: [25, 1, 5.9, 0.2, 3], each: 300, words: ['eggplant', 'brinjal', 'baingan'] },
+  okra: { name: 'Okra', section: 'produce', per100: [33, 1.9, 7.5, 0.2, 3.2], words: ['bhindi', 'lady finger'] },
+  cabbage: { name: 'Cabbage', section: 'produce', per100: [25, 1.3, 5.8, 0.1, 2.5] },
+  pumpkin: { name: 'Pumpkin or squash', section: 'produce', per100: [40, 1, 9.5, 0.1, 1.5], words: ['pumpkin', 'squash', 'butternut squash'] },
+  freshCoriander: { name: 'Fresh coriander', section: 'produce', per100: [23, 2.1, 3.7, 0.5, 2.8], words: ['coriander', 'cilantro', 'dhania', 'herbs'] },
+  greenChilli: { name: 'Green chillies', section: 'produce', per100: [40, 2, 9.5, 0.2, 1.5], each: 10, words: ['chilli', 'chili', 'chilies'] },
+  orange: { name: 'Oranges', section: 'produce', per100: [47, 0.9, 11.8, 0.1, 2.4], each: 150 },
+  mango: { name: 'Mango', section: 'produce', per100: [60, 0.8, 15, 0.4, 1.6], each: 300 },
 
   // Meat and fish
   chicken: { name: 'Chicken breast', section: 'protein', per100: [120, 22.5, 0, 2.6, 0], kind: 'meat', perishable: true, words: ['chicken', 'poultry'] },
   beef: { name: 'Lean beef mince', section: 'protein', per100: [137, 21.4, 0, 5, 0], kind: 'meat', perishable: true, words: ['beef', 'ground beef', 'mince', 'red meat'] },
   salmon: { name: 'Salmon fillet', section: 'protein', per100: [208, 20, 0, 13, 0], kind: 'fish', perishable: true, allergens: ['fish'], words: ['salmon'] },
   prawns: { name: 'Prawns', section: 'protein', per100: [85, 20, 0, 0.5, 0], kind: 'shellfish', perishable: true, allergens: ['shellfish'], words: ['shrimp'] },
+  turkey: { name: 'Turkey breast', section: 'protein', per100: [114, 23.7, 0, 1.5, 0], kind: 'meat', perishable: true, words: ['turkey', 'poultry'] },
+  lamb: { name: 'Lean lamb', section: 'protein', per100: [162, 20.5, 0, 8.8, 0], kind: 'meat', perishable: true, words: ['lamb', 'mutton', 'red meat'] },
+  pork: { name: 'Lean pork', section: 'protein', per100: [143, 21.4, 0, 5.7, 0], kind: 'pork', perishable: true, words: ['pork', 'red meat'] },
+  whiteFish: { name: 'White fish fillet', section: 'protein', per100: [82, 18, 0, 0.7, 0], kind: 'fish', perishable: true, allergens: ['fish'], words: ['white fish', 'cod', 'haddock', 'tilapia'] },
 
   // Dairy, eggs and tofu
   egg: { name: 'Eggs', section: 'dairy', per100: [143, 12.6, 0.7, 9.5, 0], kind: 'egg', allergens: ['eggs'], each: 50 },
   yogurt: { name: 'Greek yogurt (2%)', section: 'dairy', per100: [73, 10, 4, 2, 0], kind: 'dairy', allergens: ['milk'], words: ['yogurt', 'yoghurt', 'curd', 'dahi'] },
   milk: { name: 'Semi-skimmed milk', section: 'dairy', per100: [50, 3.4, 4.8, 1.9, 0], kind: 'dairy', allergens: ['milk'], words: ['milk'] },
-  paneer: { name: 'Paneer', section: 'dairy', per100: [300, 19, 4, 23, 0], kind: 'dairy', allergens: ['milk'], words: ['cheese'] },
-  feta: { name: 'Feta', section: 'dairy', per100: [265, 14, 4, 21, 0], kind: 'dairy', allergens: ['milk'], words: ['feta cheese', 'cheese'] },
+  paneer: { name: 'Paneer', section: 'dairy', per100: [300, 19, 4, 23, 0], kind: 'dairy', allergens: ['milk'] },
+  feta: { name: 'Feta', section: 'dairy', per100: [265, 14, 4, 21, 0], kind: 'dairy', allergens: ['milk'], words: ['feta cheese'] },
   tofu: { name: 'Firm tofu', section: 'dairy', per100: [130, 14, 2.5, 7.5, 1.5], allergens: ['soy'], words: ['tofu'] },
+  cheddar: { name: 'Cheddar cheese', section: 'dairy', per100: [403, 25, 1.3, 33, 0], kind: 'dairy', allergens: ['milk'], words: ['cheddar', 'cheese', 'hard cheese'] },
+  butter: { name: 'Butter', section: 'dairy', per100: [717, 0.9, 0.1, 81, 0], kind: 'dairy', allergens: ['milk'] },
+  ghee: { name: 'Ghee', section: 'dairy', per100: [876, 0, 0, 99, 0], kind: 'dairy', allergens: ['milk'] },
+  cream: { name: 'Single cream', section: 'dairy', per100: [195, 2.6, 4, 19, 0], kind: 'dairy', allergens: ['milk'], words: ['cream', 'malai'] },
+  soyMilk: { name: 'Soy milk', section: 'dairy', per100: [43, 3.3, 2.5, 1.8, 0.5], allergens: ['soy'], words: ['soya milk', 'plant milk'] },
 
   // Bread, grains and pasta. Oats are often processed with wheat, so they count as gluten here.
   oats: { name: 'Oats', section: 'grains', per100: [379, 13, 68, 6.5, 10], allergens: ['gluten'], words: ['porridge', 'oatmeal'] },
@@ -65,6 +83,11 @@ export const INGREDIENTS = {
   rice: { name: 'Basmati rice', section: 'grains', per100: [360, 7.5, 79, 0.8, 1.3], words: ['rice'] },
   quinoa: { name: 'Quinoa', section: 'grains', per100: [368, 14, 64, 6, 7] },
   riceNoodles: { name: 'Rice noodles', section: 'grains', per100: [360, 6, 80, 0.6, 1.6], words: ['noodles'] },
+  flour: { name: 'Wholemeal flour (atta)', section: 'grains', per100: [340, 13, 72, 2.5, 11], allergens: ['gluten'], words: ['flour', 'atta', 'wheat flour', 'maida'] },
+  semolina: { name: 'Semolina', section: 'grains', per100: [360, 12.7, 73, 1, 3.9], allergens: ['gluten'], words: ['suji', 'sooji', 'rava'] },
+  couscous: { name: 'Couscous', section: 'grains', per100: [376, 12.8, 77, 0.6, 5], allergens: ['gluten'] },
+  poha: { name: 'Flattened rice (poha)', section: 'grains', per100: [350, 7, 77, 1.2, 2.5], words: ['poha'] },
+  gramFlour: { name: 'Gram flour (besan)', section: 'grains', per100: [387, 22, 58, 6.7, 11], words: ['gram flour', 'besan', 'chickpea flour'] },
 
   // Cans, beans and lentils (beans are drained weights)
   chickpeas: { name: 'Canned chickpeas', each: 240, eachName: 'can', section: 'cans', per100: [139, 7, 22.5, 2.6, 6.4], words: ['chickpeas', 'chana', 'garbanzo'] },
@@ -73,13 +96,20 @@ export const INGREDIENTS = {
   lentils: { name: 'Red lentils', section: 'cans', per100: [358, 24, 63, 2.2, 10.8], words: ['lentils', 'dal', 'daal', 'masoor'] },
   cannedTomato: { name: 'Canned tomatoes', each: 400, eachName: 'can', section: 'cans', per100: [21, 1, 4, 0.2, 1.2], words: ['chopped tomatoes'] },
   tuna: { name: 'Canned tuna in water', each: 110, eachName: 'can', section: 'cans', per100: [116, 26, 0, 0.8, 0], kind: 'fish', allergens: ['fish'], words: ['tuna'] },
+  moongDal: { name: 'Split mung beans (moong dal)', section: 'cans', per100: [347, 24, 63, 1.2, 16], words: ['moong dal', 'moong', 'mung beans'] },
+  toorDal: { name: 'Split pigeon peas (toor dal)', section: 'cans', per100: [343, 22, 63, 1.5, 15], words: ['toor dal', 'toor', 'arhar'] },
+  coconutMilk: { name: 'Coconut milk', section: 'cans', per100: [197, 2, 2.8, 21, 0], each: 400, eachName: 'can', words: ['coconut'] },
 
   // Nuts, seeds and spreads
   almonds: { name: 'Almonds', section: 'nuts', per100: [579, 21, 21.6, 50, 12.5], allergens: ['treeNuts'] },
-  peanutButter: { name: 'Peanut butter', section: 'nuts', per100: [598, 22, 22, 51, 5], allergens: ['peanuts'], words: ['peanuts'], mayContain: ['tree nuts'] },
+  peanutButter: { name: 'Peanut butter', section: 'nuts', per100: [598, 22, 22, 51, 5], allergens: ['peanuts'], mayContain: ['tree nuts'] },
   chia: { name: 'Chia seeds', section: 'nuts', per100: [486, 16.5, 42, 31, 34], words: ['chia', 'seeds'] },
   pumpkinSeeds: { name: 'Pumpkin seeds', section: 'nuts', per100: [559, 30, 10.7, 49, 6], words: ['seeds'] },
   hummus: { name: 'Hummus', section: 'nuts', per100: [237, 7.5, 15, 17, 5], allergens: ['sesame'], words: ['tahini'], mayContain: ['chickpeas', 'garlic', 'lemon'] },
+  cashews: { name: 'Cashews', section: 'nuts', per100: [553, 18, 30, 44, 3.3], allergens: ['treeNuts'], words: ['kaju'] },
+  walnuts: { name: 'Walnuts', section: 'nuts', per100: [654, 15, 14, 65, 6.7], allergens: ['treeNuts'] },
+  peanuts: { name: 'Peanuts', section: 'nuts', per100: [567, 26, 16, 49, 8.5], allergens: ['peanuts'], mayContain: ['tree nuts'] },
+  sesameSeeds: { name: 'Sesame seeds', section: 'nuts', per100: [573, 18, 23, 50, 12], allergens: ['sesame'], words: ['sesame', 'til', 'seeds'] },
 
   // Frozen
   peas: { name: 'Frozen peas', section: 'frozen', per100: [77, 5.2, 13.6, 0.4, 4.5], words: ['peas', 'matar'] },
@@ -89,6 +119,13 @@ export const INGREDIENTS = {
   // Pantry basics
   oliveOil: { name: 'Olive oil', section: 'pantry', per100: [884, 0, 0, 100, 0], words: ['oil'] },
   soySauce: { name: 'Soy sauce', section: 'pantry', per100: [53, 8, 5, 0.6, 0.8], allergens: ['soy', 'gluten'] },
+  vegetableOil: { name: 'Vegetable oil', section: 'pantry', per100: [884, 0, 0, 100, 0], words: ['sunflower oil', 'rapeseed oil', 'cooking oil'] },
+  honey: { name: 'Honey', section: 'pantry', per100: [304, 0.3, 82, 0, 0], kind: 'honey' },
+  sugar: { name: 'Sugar', section: 'pantry', per100: [387, 0, 100, 0, 0], words: ['jaggery'] },
+  garamMasala: { name: 'Garam masala', section: 'pantry', per100: [379, 14, 50, 15, 25], words: ['spices'], mayContain: ['mustard', 'celery', 'black pepper', 'coriander', 'cumin', 'cinnamon'] },
+  chilliPowder: { name: 'Chilli powder', section: 'pantry', per100: [282, 13.5, 50, 14, 35], words: ['chilli', 'chili powder', 'spices'] },
+  mustardSeeds: { name: 'Mustard seeds', section: 'pantry', per100: [508, 26, 28, 36, 12], words: ['mustard', 'rai', 'spices'] },
+  blackPepper: { name: 'Black pepper', section: 'pantry', per100: [251, 10, 64, 3.3, 25], words: ['spices'] },
   cumin: { name: 'Ground cumin', section: 'pantry', per100: [375, 18, 44, 22, 11], words: ['cumin', 'jeera', 'spices'] },
   paprika: { name: 'Paprika', section: 'pantry', per100: [282, 14, 54, 13, 35], words: ['spices'] },
   turmeric: { name: 'Turmeric', section: 'pantry', per100: [312, 10, 67, 3, 23], words: ['haldi', 'spices'] },
@@ -111,11 +148,12 @@ export const FOOD_GROUPS = {
   fish: { allergens: ['fish'] },
   seafood: { allergens: ['fish', 'shellfish'] },
   shellfish: { allergens: ['shellfish'] },
-  meat: { ids: ['chicken', 'beef'] },
-  legume: { ids: ['chickpeas', 'kidneyBeans', 'blackBeans', 'lentils', 'peas', 'greenBeans', 'edamame', 'tofu', 'soySauce', 'peanutButter', 'hummus'] },
-  pulse: { ids: ['chickpeas', 'kidneyBeans', 'blackBeans', 'lentils', 'peas', 'hummus'] },
-  citrus: { ids: ['lemon', 'hummus'] },
-  nightshade: { ids: ['tomato', 'cannedTomato', 'potato', 'bellPepper', 'paprika', 'curryPowder'] },
+  meat: { ids: ['chicken', 'beef', 'turkey', 'lamb', 'pork'] },
+  cheese: { ids: ['paneer', 'feta', 'cheddar'] },
+  legume: { ids: ['chickpeas', 'kidneyBeans', 'blackBeans', 'lentils', 'peas', 'greenBeans', 'edamame', 'tofu', 'soyMilk', 'soySauce', 'peanutButter', 'peanuts', 'hummus', 'moongDal', 'toorDal', 'gramFlour'] },
+  pulse: { ids: ['chickpeas', 'kidneyBeans', 'blackBeans', 'lentils', 'peas', 'hummus', 'moongDal', 'toorDal', 'gramFlour'] },
+  citrus: { ids: ['lemon', 'orange', 'hummus'] },
+  nightshade: { ids: ['tomato', 'cannedTomato', 'potato', 'bellPepper', 'eggplant', 'greenChilli', 'chilliPowder', 'paprika', 'curryPowder'] },
 };
 
 // Extra words used for ALLERGIES only. Someone allergic to "milk" must also avoid yogurt and

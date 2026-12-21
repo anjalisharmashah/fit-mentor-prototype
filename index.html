@@ -260,6 +260,29 @@
         </details>
       </div>
 
+      <h2 class="section-title">What you've eaten today</h2>
+      <div class="card">
+        <div class="day-head"><strong id="eaten-total"></strong><span class="small muted">optional, estimates</span></div>
+        <div class="bar" aria-hidden="true"><span id="eaten-bar"></span></div>
+        <p id="eaten-text"></p>
+        <div id="eaten-low" class="notice notice-warn" hidden>Your log looks quite low on a few recent days. If that's just meals you didn't write down, ignore this. If you've been eating very little, please try to have regular meals: your body needs them, and very low intake makes it harder to stay well. If eating feels difficult, a doctor can help.</div>
+        <div id="eat-planned" class="fridge-chips"></div>
+        <ul class="history" id="eaten-list"></ul>
+        <details class="explain">
+          <summary>Add something else</summary>
+          <form id="form-eat" class="mt" novalidate>
+            <label class="field"><span>From your meals</span><select name="pick"></select></label>
+            <label class="field"><span>What was it?</span><input type="text" name="food" maxlength="60" autocomplete="off" placeholder="e.g. slice of cake at the office"></label>
+            <div class="row">
+              <label class="field"><span>Calories</span><input type="number" name="kcal" inputmode="numeric" min="0"></label>
+              <label class="field"><span>Protein in g <span class="muted">(optional)</span></span><input type="number" name="protein" inputmode="numeric" min="0"></label>
+            </div>
+            <p class="error" id="eat-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+        </details>
+      </div>
+
       <h2 class="section-title">Your progress</h2>
       <div class="card">
         <div class="stats" id="stats"></div>
@@ -291,6 +314,13 @@
           <h3>Recent weigh-ins</h3>
           <ul class="history" id="history"></ul>
         </div>
+      </div>
+
+      <h2 class="section-title">Milestones</h2>
+      <div class="card">
+        <p id="streak" class="match"></p>
+        <ul class="milestones" id="milestones"></ul>
+        <p class="small muted">These celebrate habits, never the number on the scale. Missing a week is fine.</p>
       </div>
 
       <h2 class="section-title">Settings</h2>
@@ -333,6 +363,12 @@
           <button type="button" data-filter="snack">Snacks</button>
         </div>
         <div id="meal-list" class="mt"></div>
+        <div class="card">
+          <h3>My recipes</h3>
+          <div id="my-recipes" hidden><ul class="history" id="my-recipes-list"></ul></div>
+          <p class="small muted">Add a dish you already cook. The app estimates its nutrition, and it can go in your week, grocery list and calendar.</p>
+          <button type="button" class="btn btn-ghost" id="btn-new-recipe">＋ Add my own recipe</button>
+        </div>
         <p class="small muted">All nutrition numbers are estimates based on typical ingredients.</p>
       </div>
     </section>
@@ -401,6 +437,7 @@
           <button type="button" class="btn btn-ghost" id="btn-clear-week">Clear week</button>
           <button type="button" class="btn btn-primary" id="btn-to-groceries">Make my grocery list</button>
         </div>
+        <button type="button" class="btn btn-ghost btn-block mt" id="btn-calendar">📅 Add to my calendar</button>
         <p class="small muted mt">All nutrition numbers are estimates.</p>
       </div>
     </section>
@@ -434,7 +471,85 @@
         </div>
       </div>
     </section>
+
+    <!-- 10. Own recipe form -->
+    <section id="screen-recipe" class="screen" hidden>
+      <h2 id="recipe-title"></h2>
+      <form id="form-recipe" class="card" novalidate>
+        <label class="field"><span>Name</span><input type="text" name="name" maxlength="60" autocomplete="off" placeholder="e.g. Mum's moong dal"></label>
+        <fieldset class="field">
+          <legend>Good for</legend>
+          <div class="chips chips-plain">
+            <label><input type="checkbox" name="slots" value="breakfast"><span>Breakfast</span></label>
+            <label><input type="checkbox" name="slots" value="lunch"><span>Lunch</span></label>
+            <label><input type="checkbox" name="slots" value="dinner"><span>Dinner</span></label>
+            <label><input type="checkbox" name="slots" value="snack"><span>Snack</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label class="field"><span>How many servings does it make?</span><input type="number" name="servings" inputmode="numeric" min="1" max="20"></label>
+          <label class="field"><span>Cooking time (minutes)</span><input type="number" name="minutes" inputmode="numeric" min="1"></label>
+        </div>
+        <fieldset class="field">
+          <legend>Ingredients for the whole recipe</legend>
+          <p class="small muted">Weigh rice, pasta and lentils dry. One tablespoon of oil is about 14 g, and a teaspoon about 5 g. Include cooking oil.</p>
+          <div id="recipe-rows"></div>
+          <div class="offer">
+            <button type="button" class="btn btn-ghost btn-small" id="btn-add-row">＋ Another ingredient</button>
+            <button type="button" class="link" id="btn-new-ingredient">Not in the list?</button>
+          </div>
+        </fieldset>
+        <div id="recipe-preview" class="notice notice-good" role="status" hidden></div>
+        <label class="field"><span>Steps <span class="muted">(one per line, optional)</span></span><textarea name="steps" rows="4"></textarea></label>
+        <p class="error" id="recipe-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-recipe-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save recipe</button>
+        </div>
+      </form>
+    </section>
   </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="dialog-ingredient" aria-labelledby="ing-title">
+    <h2 id="ing-title">Add an ingredient</h2>
+    <p class="small muted">Copy the numbers per 100 g from the packet.</p>
+    <form novalidate>
+      <label class="field"><span>Name</span><input type="text" name="name" maxlength="40" autocomplete="off"></label>
+      <div class="row">
+        <label class="field"><span>Calories (kcal)</span><input type="number" name="kcal" inputmode="decimal" min="0"></label>
+        <label class="field"><span>Protein (g)</span><input type="number" name="protein" inputmode="decimal" min="0"></label>
+        <label class="field"><span>Carbs (g)</span><input type="number" name="carbs" inputmode="decimal" min="0"></label>
+        <label class="field"><span>Fat (g)</span><input type="number" name="fat" inputmode="decimal" min="0"></label>
+        <label class="field"><span>Fiber (g)</span><input type="number" name="fiber" inputmode="decimal" min="0"></label>
+        <label class="field"><span>Store section</span><select name="section"></select></label>
+      </div>
+      <label class="field"><span>Type of food</span><select name="kind"></select></label>
+      <fieldset class="field"><legend>Allergens on the label</legend><div class="chips" id="ing-allergens"></div></fieldset>
+      <label class="check"><input type="checkbox" name="labelChecked"><span>I've checked the label and ticked every allergen it contains.</span></label>
+      <p class="error" id="ing-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-ing-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add ingredient</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-calendar" aria-labelledby="cal-title">
+    <h2 id="cal-title">Add to my calendar</h2>
+    <form novalidate>
+      <label class="check"><input type="checkbox" name="meals" checked><span>My planned meals</span></label>
+      <label class="check"><input type="checkbox" name="reminders" checked><span>Shopping reminders the evening before</span></label>
+      <div class="row"><label class="field"><span>Breakfast</span><input type="time" name="breakfast"></label><label class="field"><span>Lunch</span><input type="time" name="lunch"></label><label class="field"><span>Snack</span><input type="time" name="snack"></label><label class="field"><span>Dinner</span><input type="time" name="dinner"></label><label class="field"><span>Shopping reminder</span><input type="time" name="shopping"></label></div>
+      <p class="small muted">This downloads a file that works with Google, Apple and Outlook calendars. It never mentions your weight or calories, but if you share your calendar, use a personal one. If your plan changes, remove the old events before adding the new file.</p>
+      <p class="error" id="cal-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-cal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Download</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="dialog-add" aria-labelledby="add-title">
     <h2 id="add-title"></h2>

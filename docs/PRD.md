@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | Meal Mentor |
 | **Author** | Product Manager: Anjali Sharma |
-| **Status** | v0.5 (v2.0 live, v2.1 AI chat built in demo mode) |
+| **Status** | v0.6 (v2.0 live; v2.1 AI chat demo and v3 built, not published) |
 | **Last updated** | 21 December 2026 |
 
 ---
@@ -186,11 +186,27 @@ v2 ships in two steps: **v2.0** uses a built-in recipe collection and fixed rule
 - **Cost control:** a daily message limit, a cost estimate printed per answer, and a monthly spending limit set in the AI account before real use
 - Runs only on the PM's own computer for now. The published site has no chat server, so the tab is hidden there
 
-### 7.7 Own recipes, calendar and reminders (v3)
-- Add a recipe (ingredients + servings); the app estimates its nutrition and labels it an *estimate*
-- "Add to calendar" downloads a calendar file (.ics) that works with Google, Apple and Outlook calendars, containing:
-  - meal events for each planned day
-  - shopping reminders such as *"🛒 Buy chicken + spinach (for Wed dinner)"*, placed the day before the meal
+### 7.7 Own recipes, calendar, food log and milestones (v3, built, not published)
+
+**Own recipes**
+- The user adds a dish with its ingredients, servings, time and steps. The app estimates nutrition per serving and shows the allergens it contains
+- Own recipes appear in meal ideas, "Plan my week", the grocery list and the calendar
+- A food that isn't in the list can be added from its label. The user must confirm they checked the allergens
+- A recipe that breaks the user's allergies, diet or dislikes can be saved, but it is marked and never used in their plan
+
+**Calendar and reminders**
+- "Add to my calendar" downloads a standard .ics file with meals at the user's chosen times, and shopping reminders the evening before
+- Reminders list only what isn't bought or at home. Fresh meat and fish bought early come with a freezing tip
+- Events never mention weight, calories or targets, and are marked private, because calendars are often shared at work
+
+**Food log**
+- Planned meals are logged with one tap; anything else with a name and a rough calorie guess. Logging is optional
+- Going over target gets a kind message that says not to skip meals to make up for it
+- Two very low days in the last three show a gentle check-in. Days with fewer than three entries are ignored
+
+**Milestones**
+- They reward habits only: planning, shopping, cooking and weekly check-ins. None depends on weight or calories
+- The weekly streak forgives one missed week, and milestones are never taken away
 
 ---
 
@@ -314,3 +330,8 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 | 21 Dec 2026 | Start real AI tests with the cheapest model (Claude Haiku 5.5) | Estimated at about $1 per 1,000 messages; move up only if its meal ideas aren't good enough. To be measured |
 | 21 Dec 2026 | The app checks and calculates everything; the AI only suggests | An AI can miss an allergy or invent a calorie number; fixed rules with tests can't be talked out of it |
 | 21 Dec 2026 | Weight, health answers and the allergy list are never sent to the AI | It only needs to know which foods are allowed. Users must agree before their first message is sent |
+| 21 Dec 2026 | Milestones reward habits, never weight loss or eating less | Streaks can push people to extremes; an app about weight must not reward that (S-8) |
+| 21 Dec 2026 | A missed week is forgiven in the streak | Losing a long streak because of illness or a holiday makes people quit |
+| 21 Dec 2026 | Calendar events contain no health information | Colleagues may be able to see a work calendar |
+| 21 Dec 2026 | Own ingredients need a "label checked" confirmation | An unchecked food would be a gap in the allergy filter (S-6) |
+| 21 Dec 2026 | Calendar file instead of a Google Calendar connection | Works with every calendar, needs no login or permission, and costs nothing |

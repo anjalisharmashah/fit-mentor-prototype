@@ -8,6 +8,7 @@ import {
 } from './calc.js';
 import { initMeals } from './meals.js';
 import { initChat } from './chat.js';
+import { initPersonal } from './personal.js';
 
 // ---------- Saved data (stays in this browser only) ----------
 
@@ -28,6 +29,12 @@ const defaultState = () => ({
   mealPlan: null, // { start, days: [{ breakfast: { id, scale } | null, ... } x 7] }
   groceryTicks: {}, // { ingredientId: grams already bought }
   savedMeals: [], // meals from the AI chat that were added to the week
+  ownRecipes: [], // the user's recipes, with amounts for one serving
+  ownIngredients: [], // foods the user added from a label
+  foodLog: {}, // { 'YYYY-MM-DD': [{ id, name, kcal, protein, ... }] }, the last 60 days
+  mealTimes: null, // calendar times, such as { dinner: '19:00' }
+  milestones: {}, // { milestoneId: date reached }
+  counts: { listsDone: 0, plannedEaten: 0 },
   chatConsent: false, // true once the user agrees to send chat messages to the AI
 });
 
@@ -590,6 +597,7 @@ function renderDashboard() {
   renderStats();
   renderChart();
   renderHistory();
+  personal.renderLog();
 }
 
 function openDashboard() {
@@ -604,7 +612,11 @@ function openDashboard() {
 
 // ---------- Tabs: Today, Meals, Week, Groceries ----------
 
-const meals = initMeals({ state: () => state, save, plan: () => currentPlan(), openTab });
+const meals = initMeals({
+  state: () => state, save, plan: () => currentPlan(), openTab,
+  onMeals: () => personal.renderMyRecipes(), onProgress: () => personal.checkMilestones(),
+});
+const personal = initPersonal({ state: () => state, save, plan: () => currentPlan(), show, openTab }, meals);
 const chat = initChat({ state: () => state, save, plan: () => currentPlan() }, meals);
 
 function openTab(name) {
@@ -649,6 +661,7 @@ $('#form-log').addEventListener('submit', (e) => {
   f.weight.value = '';
   renderDashboard();
   if (result.events.includes('goalReached')) $('#celebrate').showModal();
+  personal.checkMilestones();
 });
 
 // Quick unit switch in the top bar.
@@ -691,7 +704,7 @@ $('#btn-export').addEventListener('click', () => {
 });
 
 $('#btn-delete').addEventListener('click', () => {
-  const ok = window.confirm('Delete all your Meal Mentor data from this browser? This includes your profile, every weigh-in and your meal plan, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
+  const ok = window.confirm('Delete all your Meal Mentor data from this browser? This includes your profile, every weigh-in, your meal plan, recipes and food log, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
   if (!ok) return;
   localStorage.removeItem(STORAGE_KEY);
   window.location.reload();

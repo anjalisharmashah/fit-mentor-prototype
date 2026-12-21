@@ -4,7 +4,7 @@ import { INGREDIENTS } from './foods.js';
 import {
   SLOTS, SLOT_LABELS, MIN_SCALE, MAX_SCALE, SCALE_STEP, recipeById, recipeNutrition, recipeAllergens, parseFridge,
   buildRules, isAllowed, allowedRecipes, mealIdeasBlocked, rankByFridge, createWeek, dayTotals, dayStatus,
-  setSavedMeals, bestScale, tunePortions, highProteinMeals, fillWeek, removeDisallowed, formatAmount, groceryList, groupBySection, isTicked, stillNeeded, groceryText,
+  setSavedMeals, setOwnIngredients, bestScale, tunePortions, highProteinMeals, fillWeek, removeDisallowed, formatAmount, groceryList, groupBySection, isTicked, stillNeeded, groceryText,
 } from './planner.js';
 import { todayISO, addDays } from './calc.js';
 
@@ -25,7 +25,14 @@ export function initMeals(app) {
   const rules = () => buildRules(app.state().prefs);
   const blocked = () => mealIdeasBlocked(app.state().safety.conditions);
   const week = () => app.state().mealPlan;
-  setSavedMeals(app.state().savedMeals);
+
+  // Own ingredients first, because own recipes are made from them.
+  function refreshSaved() {
+    const s = app.state();
+    setOwnIngredients(s.ownIngredients);
+    setSavedMeals([...s.savedMeals, ...s.ownRecipes]);
+  }
+  refreshSaved();
 
   // ---------- Safety checks shared by all three screens ----------
 
@@ -81,7 +88,7 @@ export function initMeals(app) {
     const n = recipeNutrition(recipe, scale);
     const kinds = Object.keys(recipe.items).map((id) => INGREDIENTS[id].kind);
     const tips = [];
-    if (kinds.includes('meat')) tips.push('Cook meat until there is no pink and the juices run clear (74°C / 165°F for chicken).');
+    if (kinds.includes('meat') || kinds.includes('pork')) tips.push('Cook meat until there is no pink and the juices run clear (74°C / 165°F for poultry).');
     if (kinds.includes('fish') || kinds.includes('shellfish')) tips.push('Cook fresh fish until it flakes easily, and prawns until pink all through.');
     if (recipe.items.rice) tips.push('Cool leftover rice quickly, keep it in the fridge and eat it within a day.');
     const contains = recipeAllergens(recipe).map((a) => ALLERGEN_LABELS[a]);
@@ -118,6 +125,7 @@ export function initMeals(app) {
       b.setAttribute('aria-pressed', b.dataset.filter === filter);
     });
 
+    app.onMeals?.();
     const list = rankByFridge(allowedRecipes(rules(), slotTarget()), s.fridge);
     $('#meal-list').innerHTML = list.length ? list.map(({ recipe, match }) => {
       const scale = bestScale(recipe, slotTarget(), plan.targetKcal);
@@ -126,7 +134,7 @@ export function initMeals(app) {
         ? '✅ You have everything you need'
         : `You have ${match.have.length} of ${match.total}. Still need: ${names(match.missing)}`}</p>` : '';
       return `<article class="card meal">
-        <h3><span aria-hidden="true">${recipe.emoji}</span> ${recipe.name}</h3>
+        <h3><span aria-hidden="true">${recipe.emoji}</span> ${recipe.name}${recipe.source === 'own' ? ' <span class="tag">Yours</span>' : ''}</h3>
         <p class="small muted">About ${int(n.kcal)} kcal · ${int(n.protein)} g protein · ${recipe.minutes} min · ${portionText(scale)} for you</p>
         ${have}
         <details class="explain"><summary>Ingredients and steps</summary>${recipeDetails(recipe, scale)}</details>
@@ -195,7 +203,7 @@ export function initMeals(app) {
     const s = app.state();
     const used = new Set(s.mealPlan.days.flatMap((d) => SLOTS.map((slot) => d[slot]?.id)));
     s.savedMeals = [...s.savedMeals.filter((r) => r.id !== recipe.id && used.has(r.id)), recipe];
-    setSavedMeals(s.savedMeals);
+    refreshSaved();
   }
 
   function updateReplaceNote() {
@@ -259,6 +267,8 @@ export function initMeals(app) {
     $('#btn-fill').disabled = planned === 28;
     $('#btn-clear-week').hidden = planned === 0;
     $('#btn-to-groceries').hidden = planned === 0;
+    $('#btn-calendar').hidden = planned === 0;
+    app.onProgress?.();
 
     // Honest note when the plan can't reach the protein target (common on vegan plans).
     const full = w.days.filter((d) => d.breakfast && d.lunch && d.dinner);
@@ -402,6 +412,7 @@ export function initMeals(app) {
     app.save();
     const need = stillNeeded(currentList(), s.groceryTicks).length;
     const total = currentList().filter((it) => !it.have).length;
+    if (!need && e.target.checked) { s.counts.listsDone += 1; app.save(); app.onProgress?.(); }
     $('#grocery-summary').textContent = need ? `${need} of ${total} items left to buy` : 'All done! 🎉';
   });
 
@@ -443,5 +454,5 @@ export function initMeals(app) {
     box.innerHTML = `<div class="notice notice-info">🛒 <strong>You'll need these by tomorrow:</strong> ${shown}${soon.length > 5 ? ` and ${soon.length - 5} more` : ''}. <button type="button" class="link" data-tab="groceries">Open grocery list</button></div>`;
   }
 
-  return { renderMeals, renderWeek, renderGroceries, renderReminder, recheckPlan, guard, safetyNotes, recipeDetails, openAdd };
+  return { renderMeals, renderWeek, renderGroceries, renderReminder, recheckPlan, refreshSaved, blocked, guard, safetyNotes, recipeDetails, openAdd };
 }

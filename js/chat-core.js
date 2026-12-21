@@ -4,6 +4,7 @@
 // checkReply() then rejects any meal that breaks this person's rules, and the app works out
 // the nutrition itself, so the AI never supplies a calorie number.
 import { INGREDIENTS, RECIPES, FOOD_GROUPS, ALLERGY_WORDS } from './foods.js';
+import { clean } from './text.js';
 import { SLOTS, tokens, within, isAllowed, recipeNutrition, splitTerms, buildRules, matchAllergy, matchDislike } from './planner.js';
 
 export const MAX_MESSAGE = 500;
@@ -42,7 +43,8 @@ export function screenMessage(text) {
 // PRIVACY: only food facts leave the page. Name, age, weight, health answers and the allergy
 // list are never included; the AI just receives the ingredients this person can eat.
 export function buildRequest({ message, history = [], rules, plan, fridge = [] }) {
-  const allowed = Object.keys(INGREDIENTS).filter((id) => ingredientAllowed(id, rules));
+  // The person's own ingredients stay on their device too: the AI wouldn't know them.
+  const allowed = Object.keys(INGREDIENTS).filter((id) => !INGREDIENTS[id].own && ingredientAllowed(id, rules));
   return {
     message: message.trim().slice(0, MAX_MESSAGE),
     history: history.slice(-MAX_HISTORY).map(({ role, text }) => ({ role, text: text.slice(0, MAX_MESSAGE) })),
@@ -100,7 +102,7 @@ export function bannedPhrases(prefs, rules) {
   }
   // A word such as "beans" may name both a forbidden and an allowed food. The ingredient check
   // already covers our own table, so only words that clearly mean the forbidden food stay.
-  const shared = (t) => okNames.some((ok) => within(t, ok));
+  const shared = (t) => okNames.some((ok) => within(t, ok) && within(ok, t));
   const list = banned.filter((t) => !shared(t));
 
   const allergens = prefs.allergens ?? [];
@@ -134,9 +136,6 @@ function mentions(text, banned, safe) {
   }
   return banned.some((b) => within(b, t));
 }
-
-// Plain text only: these characters are removed so an answer can never add code to the page.
-const clean = (v, max) => (typeof v === 'string' ? v.replace(/[<>&"`\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
 function hash(text) {
   let h = 5381;

@@ -40,6 +40,13 @@ These suggestions come from built-in recipes and rules, not AI.
 
 The real AI mode has been tested with a simulated AI only, not yet with a live model.
 
+**Personal and connected (v3, not on the live site yet)**
+
+- **Your own recipes:** nutrition and allergens are worked out from the ingredients
+- **Calendar export:** meals and shopping reminders in a file for Google, Apple and Outlook calendars, with no health information in it
+- **Food log:** one tap for planned meals, with kind messages and no scolding
+- **Milestones** for healthy habits, never for weight lost
+
 **Targets and progress (v1)**
 
 - **Personal targets:** calories, protein, carbs, fat and fiber, with a plain-English "Why these numbers?" explanation
@@ -82,7 +89,7 @@ The full list (S-1 to S-11) is in the [PRD](docs/PRD.md#8-safety-requirements-hi
 | ✅ **v1** | Foundation | Calculator, safety rules, preferences, progress tracker, kg/lb, maintenance mode |
 | ✅ **v2.0** | Smart planner | Meals from your fridge, weekly plan, grocery list with reminders |
 | 🧪 **v2.1** | AI chat | Ask for meals in your own words, checked by the same allergy rules (built, demo mode) |
-| **v3** | Personal and connected | Own recipes, calendar + shopping reminders, food log, streaks |
+| 🧪 **v3** | Personal and connected | Own recipes, calendar + shopping reminders, food log, milestones (built, not published) |
 
 ---
 
@@ -104,7 +111,7 @@ To use the real AI (this costs money), run `npm install`, copy `env.example` to 
 npm test
 ```
 
-69 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning, the grocery list and the AI chat's safety checks. No test contacts a real AI.
+88 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning, the grocery list, own recipes, the calendar file, the food log and the AI chat's safety checks. No test contacts a real AI.
 
 ## Project structure
 
@@ -118,6 +125,10 @@ js/planner.js       Allergy filter, weekly plan, grocery list (pure functions, f
 js/meals.js         Meals, Week and Groceries screens
 js/chat-core.js     Chat safety rules and demo mode (pure functions, fully tested)
 js/chat.js          Chat screen
+js/own-recipes.js   Checks for recipes and ingredients the user adds
+js/calendar.js      Calendar file and shopping reminders
+js/diary.js         Food log and milestones
+js/personal.js      Screens for recipes, calendar, food log and milestones
 server/             Small local server for the chat; keeps the API key off the page
 tests/              Automated tests
 docs/               PRD and user interview guide
