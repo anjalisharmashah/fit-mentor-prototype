@@ -4,7 +4,7 @@
 
 Meal Mentor is a safety-first weight-loss web app for busy working professionals. It works out your daily calorie, protein, carb, fat and fiber targets, tracks your weight over time, and switches to a maintenance plan when you reach your goal.
 
-🔗 **Live app:** _coming soon_
+🔗 **Live app:** [anjalisharmashah.github.io/meal-mentor](https://anjalisharmashah.github.io/meal-mentor/)
 📄 **Product docs:** [PRD](docs/PRD.md) · [User interview guide](docs/user-research-guide.md)
 
 > ⚠️ Meal Mentor gives estimates for healthy adults. It is **not medical advice**.
