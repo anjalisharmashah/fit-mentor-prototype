@@ -300,7 +300,7 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 | 20 Dec 2026 | Protein capped at 35% of calories; fat drops from 30% to 20% (never lower) if carbs would fall under 100 g | Keeps the macro split balanced at low calorie targets |
 | 20 Dec 2026 | Added an "I'm happy at my current weight" button that switches to maintenance at any time | Users should never feel pushed to keep losing weight |
 | 20 Dec 2026 | Below the maintenance range, the app *suggests* +150 kcal and the user taps to accept (up to +450) | The user stays in control; no silent changes to their plan |
-| 20 Dec 2026 | v1 built: 25 automated tests cover the formulas and every safety rule | Safety rules must be proven, not just written down |
+| 20 Dec 2026 | v1 built: 25 automated tests cover the formulas and the calculation and eligibility safety rules | Safety rules must be proven, not just written down |
 | 21 Dec 2026 | Split v2 into **v2.0 (rules and recipes)** and **v2.1 (AI chat)** | Delivers most of the value now, with no running costs, and gives the AI a tested safety check to sit behind |
 | 21 Dec 2026 | Allergens are stored on ingredients, not recipes | A hand-written "nut-free" label can be forgotten; a calculated one can't |
 | 21 Dec 2026 | Kidney disease turns meal ideas off (new rule S-11) | The app can't judge potassium, salt or protein limits safely |
