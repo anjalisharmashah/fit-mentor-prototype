@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | Meal Mentor |
 | **Author** | Product Manager: Anjali Sharma |
-| **Status** | v0.6 (v2.0 live; v2.1 AI chat demo and v3 built, not published) |
+| **Status** | v0.7 (v3 live; v2.1 AI chat is a local demo, not on the live site) |
 | **Last updated** | 21 December 2026 |
 
 ---
@@ -186,7 +186,7 @@ v2 ships in two steps: **v2.0** uses a built-in recipe collection and fixed rule
 - **Cost control:** a daily message limit, a cost estimate printed per answer, and a monthly spending limit set in the AI account before real use
 - Runs only on the PM's own computer for now. The published site has no chat server, so the tab is hidden there
 
-### 7.7 Own recipes, calendar, food log and milestones (v3, built, not published)
+### 7.7 Own recipes, calendar, food log and milestones (v3)
 
 **Own recipes**
 - The user adds a dish with its ingredients, servings, time and steps. The app estimates nutrition per serving and shows the allergens it contains

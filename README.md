@@ -40,7 +40,7 @@ These suggestions come from built-in recipes and rules, not AI.
 
 The real AI mode has been tested with a simulated AI only, not yet with a live model.
 
-**Personal and connected (v3, not on the live site yet)**
+**Personal and connected (v3)**
 
 - **Your own recipes:** nutrition and allergens are worked out from the ingredients
 - **Calendar export:** meals and shopping reminders in a file for Google, Apple and Outlook calendars, with no health information in it
@@ -89,7 +89,7 @@ The full list (S-1 to S-11) is in the [PRD](docs/PRD.md#8-safety-requirements-hi
 | ✅ **v1** | Foundation | Calculator, safety rules, preferences, progress tracker, kg/lb, maintenance mode |
 | ✅ **v2.0** | Smart planner | Meals from your fridge, weekly plan, grocery list with reminders |
 | 🧪 **v2.1** | AI chat | Ask for meals in your own words, checked by the same allergy rules (built, demo mode) |
-| 🧪 **v3** | Personal and connected | Own recipes, calendar + shopping reminders, food log, milestones (built, not published) |
+| ✅ **v3** | Personal and connected | Own recipes, calendar + shopping reminders, food log, milestones |
 
 ---
 
