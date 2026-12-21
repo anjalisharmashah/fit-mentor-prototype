@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | Meal Mentor |
 | **Author** | Product Manager: Anjali Sharma |
-| **Status** | v0.4 (v2.0 built, AI chat next) |
+| **Status** | v0.5 (v2.0 live, v2.1 AI chat built in demo mode) |
 | **Last updated** | 21 December 2026 |
 
 ---
@@ -177,10 +177,14 @@ v2 ships in two steps: **v2.0** uses a built-in recipe collection and fixed rule
 - The Today tab reminds the user about items needed by tomorrow
 - The list can be copied or shared, for example to WhatsApp
 
-### 7.6a AI meal chat (v2.1, next)
-- Chat where the user describes what they have or fancy, in their own words
-- The AI may only suggest meals built from ingredients in the app's own table, so the same allergy check runs on every answer before it is shown (S-6)
-- Needs a small server to keep the API key secret, and a limit on requests per user
+### 7.6a AI meal chat (v2.1, built, not published)
+- The user describes what they have or fancy in their own words and gets up to 3 meals, which can be added to the week and grocery list
+- **Two modes:** a free demo mode that answers from the built-in recipes, and a real AI mode that needs an API key. The screen always says which one is on
+- **The AI's answer is never trusted.** It may only return ingredients from the app's table and gram amounts. The app calculates the nutrition, and drops any meal with a forbidden ingredient, or a forbidden food mentioned in its name or steps (S-6)
+- **Some messages never reach the AI.** Self-harm, disordered eating, medical questions and very low-calorie requests get a fixed, supportive answer
+- **It remembers preferences.** "I don't like mushrooms" offers to save it. "I'm allergic to fish" must be saved or dismissed before any meal is suggested. Nothing is saved silently
+- **Cost control:** a daily message limit, a cost estimate printed per answer, and a monthly spending limit set in the AI account before real use
+- Runs only on the PM's own computer for now. The published site has no chat server, so the tab is hidden there
 
 ### 7.7 Own recipes, calendar and reminders (v3)
 - Add a recipe (ingredients + servings); the app estimates its nutrition and labels it an *estimate*
@@ -210,7 +214,7 @@ Safety requirements override every other feature. If a feature conflicts with on
 
 ### Privacy
 - **v1:** all data stays in the user's own browser (local storage). Nothing is sent to a server, and there are no accounts.
-- **v2:** only the information the AI needs (ingredients, targets, preferences) is sent to the AI service. Name, weight history and health conditions are never sent.
+- **v2.1 AI chat:** the messages the user types, their daily calorie and protein targets, their fridge items and the foods they can eat are sent to the AI service, after they agree. Name, age, weight, health answers and the allergy list are never sent by the app. Chats aren't saved.
 - The user can **delete all their data** with one button.
 
 ---
@@ -306,3 +310,7 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 | 21 Dec 2026 | Kidney disease turns meal ideas off (new rule S-11) | The app can't judge potassium, salt or protein limits safely |
 | 21 Dec 2026 | The planner reuses ingredients across the week | A test week needed 44 grocery items, too many for a busy person; now about 24 to 27 on average |
 | 21 Dec 2026 | Tell the user when their plan is short on protein | Vegan plans average about 73 g against a 102 g target for Priya; better to be honest than hide it |
+| 21 Dec 2026 | The AI chat runs locally with a free **demo mode** first | The project isn't launching the chat soon, so it can be built, tested and shown without paying |
+| 21 Dec 2026 | Start real AI tests with the cheapest model (Claude Haiku 5.5) | Estimated at about $1 per 1,000 messages; move up only if its meal ideas aren't good enough. To be measured |
+| 21 Dec 2026 | The app checks and calculates everything; the AI only suggests | An AI can miss an allergy or invent a calorie number; fixed rules with tests can't be talked out of it |
+| 21 Dec 2026 | Weight, health answers and the allergy list are never sent to the AI | It only needs to know which foods are allowed. Users must agree before their first message is sent |

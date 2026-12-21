@@ -4,7 +4,7 @@ import { INGREDIENTS } from './foods.js';
 import {
   SLOTS, SLOT_LABELS, MIN_SCALE, MAX_SCALE, SCALE_STEP, recipeById, recipeNutrition, recipeAllergens, parseFridge,
   buildRules, isAllowed, allowedRecipes, mealIdeasBlocked, rankByFridge, createWeek, dayTotals, dayStatus,
-  bestScale, tunePortions, highProteinMeals, fillWeek, removeDisallowed, formatAmount, groceryList, groupBySection, isTicked, stillNeeded, groceryText,
+  setSavedMeals, bestScale, tunePortions, highProteinMeals, fillWeek, removeDisallowed, formatAmount, groceryList, groupBySection, isTicked, stillNeeded, groceryText,
 } from './planner.js';
 import { todayISO, addDays } from './calc.js';
 
@@ -25,6 +25,7 @@ export function initMeals(app) {
   const rules = () => buildRules(app.state().prefs);
   const blocked = () => mealIdeasBlocked(app.state().safety.conditions);
   const week = () => app.state().mealPlan;
+  setSavedMeals(app.state().savedMeals);
 
   // ---------- Safety checks shared by all three screens ----------
 
@@ -173,18 +174,29 @@ export function initMeals(app) {
   let adding = null;
   $('#meal-list').addEventListener('click', (e) => {
     const id = e.target.closest('[data-add]')?.dataset.add;
-    if (!id) return;
-    adding = recipeById(id);
+    if (id) openAdd(recipeById(id), filter === 'main' ? 'dinner' : null);
+  });
+
+  function openAdd(recipe, slot = null) {
+    adding = recipe;
     const w = ensureWeek();
     const form = $('form', addDialog);
     $('#add-title').textContent = adding.name;
     form.day.innerHTML = w.days.map((_, i) => ({ i, date: addDays(w.start, i) })).filter((d) => d.date >= todayISO())
       .map((d) => `<option value="${d.i}">${fmtDay(d.date)}</option>`).join('');
     form.slot.innerHTML = adding.slots.map((slot) => `<option value="${slot}">${SLOT_LABELS[slot]}</option>`).join('');
-    if (filter === 'main') form.slot.value = 'dinner';
+    if (slot && adding.slots.includes(slot)) form.slot.value = slot;
     updateReplaceNote();
     addDialog.showModal();
-  });
+  }
+
+  // A chat meal is saved only when it is added to the week. Ones no longer in the week are dropped.
+  function keepMeal(recipe) {
+    const s = app.state();
+    const used = new Set(s.mealPlan.days.flatMap((d) => SLOTS.map((slot) => d[slot]?.id)));
+    s.savedMeals = [...s.savedMeals.filter((r) => r.id !== recipe.id && used.has(r.id)), recipe];
+    setSavedMeals(s.savedMeals);
+  }
 
   function updateReplaceNote() {
     const form = $('form', addDialog);
@@ -198,6 +210,7 @@ export function initMeals(app) {
   $('form', addDialog).addEventListener('submit', (e) => {
     if (e.submitter?.value !== 'add') return;
     const form = e.target;
+    if (adding.source === 'ai') keepMeal(adding);
     setMeal(Number(form.day.value), form.slot.value, adding.id);
     app.openTab('week');
   });
@@ -430,5 +443,5 @@ export function initMeals(app) {
     box.innerHTML = `<div class="notice notice-info">🛒 <strong>You'll need these by tomorrow:</strong> ${shown}${soon.length > 5 ? ` and ${soon.length - 5} more` : ''}. <button type="button" class="link" data-tab="groceries">Open grocery list</button></div>`;
   }
 
-  return { renderMeals, renderWeek, renderGroceries, renderReminder, recheckPlan };
+  return { renderMeals, renderWeek, renderGroceries, renderReminder, recheckPlan, guard, safetyNotes, recipeDetails, openAdd };
 }

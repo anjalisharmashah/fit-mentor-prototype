@@ -29,7 +29,16 @@ I'm learning product management by taking one idea from problem to shipped produ
 - **Weekly plan:** fill 7 days in one tap, then swap, resize or remove any meal
 - **Grocery list:** builds itself by store section, skips what you have and reminds you what's needed by tomorrow
 
-Meal suggestions currently come from built-in recipes and rules. An AI chat is planned for v2.1.
+These suggestions come from built-in recipes and rules, not AI.
+
+**AI meal chat (v2.1, runs locally, not on the live site yet)**
+
+- Ask in your own words, and add the ideas to your week
+- A free demo mode works without an API key. With a key, it uses Claude
+- The AI only suggests: the app calculates the nutrition and rejects any meal that breaks your allergies or diet
+- Weight, health answers and the allergy list are never sent to the AI
+
+The real AI mode has been tested with a simulated AI only, not yet with a live model.
 
 **Targets and progress (v1)**
 
@@ -72,30 +81,30 @@ The full list (S-1 to S-11) is in the [PRD](docs/PRD.md#8-safety-requirements-hi
 |---|---|---|
 | ✅ **v1** | Foundation | Calculator, safety rules, preferences, progress tracker, kg/lb, maintenance mode |
 | ✅ **v2.0** | Smart planner | Meals from your fridge, weekly plan, grocery list with reminders |
-| **v2.1** | AI chat | Ask for meals in your own words, checked by the same allergy rules |
+| 🧪 **v2.1** | AI chat | Ask for meals in your own words, checked by the same allergy rules (built, demo mode) |
 | **v3** | Personal and connected | Own recipes, calendar + shopping reminders, food log, streaks |
 
 ---
 
 ## Run it on your computer
 
-No installs are needed beyond Python 3 (for a tiny local web server):
+Needs [Node.js](https://nodejs.org) 22.9 or newer. This starts the app with the chat in free demo mode:
 
 ```bash
-python3 -m http.server 8080
+npm start
 ```
 
 Then open http://localhost:8080.
 
-## Run the tests
+To use the real AI (this costs money), run `npm install`, copy `env.example` to `.env`, add your own Claude API key there and start again. Set a monthly spending limit in your Claude Console account first. The `.env` file is never uploaded.
 
-Needs [Node.js](https://nodejs.org) 18 or newer:
+## Run the tests
 
 ```bash
 npm test
 ```
 
-46 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning and the grocery list.
+69 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning, the grocery list and the AI chat's safety checks. No test contacts a real AI.
 
 ## Project structure
 
@@ -107,6 +116,9 @@ js/app.js           Screens, saving, chart
 js/foods.js         Ingredients, allergens and recipes
 js/planner.js       Allergy filter, weekly plan, grocery list (pure functions, fully tested)
 js/meals.js         Meals, Week and Groceries screens
+js/chat-core.js     Chat safety rules and demo mode (pure functions, fully tested)
+js/chat.js          Chat screen
+server/             Small local server for the chat; keeps the API key off the page
 tests/              Automated tests
 docs/               PRD and user interview guide
 ```

@@ -327,3 +327,15 @@ dialog::backdrop { background: rgba(18, 55, 42, 0.45); }
 #grocery-full > .day-head { margin-bottom: 1rem; align-items: center; }
 #grocery-full > .day-head p { margin: 0; }
 @media (max-width: 480px) { .slot { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* ---------- Chat ---------- */
+
+.thread { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+.thread .card { margin: 0; }
+.bubble { align-self: flex-start; max-width: 85%; padding: 0.7rem 1rem; border-radius: 16px 16px 16px 4px; background: #fff; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.bubble-user { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--green-700); border-color: var(--green-700); color: #fff; }
+.offer { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chat-form { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.chat-form input { flex: 1; min-width: 0; }
+.chip { text-align: left; }
+#chat-end { scroll-margin-bottom: 6rem; }

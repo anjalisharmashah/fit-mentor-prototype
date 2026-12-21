@@ -7,6 +7,7 @@ import {
   upsertEntry, sevenDayAverage, weeklyTrend, trendSeries, evaluateProgress,
 } from './calc.js';
 import { initMeals } from './meals.js';
+import { initChat } from './chat.js';
 
 // ---------- Saved data (stays in this browser only) ----------
 
@@ -26,6 +27,8 @@ const defaultState = () => ({
   fridge: [], // ingredient ids the user has at home
   mealPlan: null, // { start, days: [{ breakfast: { id, scale } | null, ... } x 7] }
   groceryTicks: {}, // { ingredientId: grams already bought }
+  savedMeals: [], // meals from the AI chat that were added to the week
+  chatConsent: false, // true once the user agrees to send chat messages to the AI
 });
 
 function loadState() {
@@ -57,7 +60,7 @@ function showError(id, message) {
   el.hidden = !message;
 }
 
-const TABS = { today: 'screen-dashboard', meals: 'screen-meals', week: 'screen-week', groceries: 'screen-groceries' };
+const TABS = { today: 'screen-dashboard', meals: 'screen-meals', chat: 'screen-chat', week: 'screen-week', groceries: 'screen-groceries' };
 
 let editing = false; // true when a form was opened from the dashboard
 
@@ -602,11 +605,13 @@ function openDashboard() {
 // ---------- Tabs: Today, Meals, Week, Groceries ----------
 
 const meals = initMeals({ state: () => state, save, plan: () => currentPlan(), openTab });
+const chat = initChat({ state: () => state, save, plan: () => currentPlan() }, meals);
 
 function openTab(name) {
   if (name === 'today') return openDashboard();
   show(TABS[name]);
   if (name === 'meals') meals.renderMeals();
+  if (name === 'chat') chat.render();
   if (name === 'week') meals.renderWeek();
   if (name === 'groceries') meals.renderGroceries();
 }
@@ -712,4 +717,5 @@ function boot() {
   openDashboard();
 }
 
+chat.detect();
 boot();

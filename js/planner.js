@@ -13,7 +13,14 @@ export const DAYS = 7;
 const SCALES = [];
 for (let s = MIN_SCALE; s <= MAX_SCALE; s += SCALE_STEP) SCALES.push(s);
 
-export const recipeById = (id) => RECIPES.find((r) => r.id === id) ?? null;
+// Meals saved from the AI chat live beside the built-in recipes, so the week, portions and
+// grocery list treat them the same way. Only meals that passed checkReply() get here.
+let savedMeals = [];
+export function setSavedMeals(list) {
+  savedMeals = (list ?? []).filter((r) => r?.items && Object.keys(r.items).every((id) => Object.hasOwn(INGREDIENTS, id)));
+}
+
+export const recipeById = (id) => RECIPES.find((r) => r.id === id) ?? savedMeals.find((r) => r.id === id) ?? null;
 
 // ---------- Nutrition (always worked out from the ingredients) ----------
 
@@ -39,8 +46,8 @@ function singular(w) {
   return w.endsWith('s') ? w.slice(0, -1) : w;
 }
 
-const tokens = (text) => text.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(singular);
-const within = (a, b) => a.length > 0 && a.every((t) => b.includes(t));
+export const tokens = (text) => text.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(singular);
+export const within = (a, b) => a.length > 0 && a.every((t) => b.includes(t));
 const same = (a, b) => within(a, b) && within(b, a);
 
 const NAMES = Object.entries(INGREDIENTS).map(([id, ing]) => ({
