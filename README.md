@@ -33,7 +33,7 @@ I'm learning product management by taking one idea from problem to shipped produ
 
 ## Safety first
 
-Safety rules override every feature. Each one is checked by an automated test.
+Safety rules override every feature. The calculation and eligibility rules are checked by automated tests.
 
 | # | Rule |
 |---|---|
@@ -82,7 +82,7 @@ Needs [Node.js](https://nodejs.org) 18 or newer:
 npm test
 ```
 
-25 tests cover the formulas, unit conversions, maintenance mode and every safety rule.
+25 tests cover the formulas, unit conversions, maintenance mode and the safety rules built into v1.
 
 ## Project structure
 
