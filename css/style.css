@@ -279,3 +279,51 @@ dialog::backdrop { background: rgba(18, 55, 42, 0.45); }
 @media (prefers-reduced-motion: reduce) {
   .screen { animation: none; }
 }
+
+/* ---------- Tabs ---------- */
+
+.tabs { display: flex; justify-content: center; gap: 0.25rem; background: #fff; border-bottom: 1px solid var(--line); padding: 0 0.5rem; }
+.tabs button { flex: 1; max-width: 150px; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.7rem 0.25rem; cursor: pointer; }
+.tabs button span { margin-right: 0.35rem; }
+.tabs button[aria-current] { color: var(--green-700); border-bottom-color: var(--green-600); }
+@media (max-width: 620px) {
+  .tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; border-top: 1px solid var(--line); border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .tabs button { font-size: 0.75rem; border-bottom: 0; border-top: 3px solid transparent; padding: 0.4rem 0.25rem 0.5rem; }
+  .tabs button span { display: block; margin: 0; font-size: 1.2rem; }
+  .tabs button[aria-current] { border-top-color: var(--green-600); }
+  .tabs:not([hidden]) ~ .footer { padding-bottom: 6rem; }
+}
+
+/* ---------- Meals, week, groceries ---------- */
+
+.link { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--green-700); background: none; border: 0; padding: 0.25rem 0.35rem; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.btn:focus-visible, .link:focus-visible, .round:focus-visible, .chip:focus-visible, .setting:focus-visible, .tabs button:focus-visible, .segmented button:focus-visible, summary:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; }
+
+.fridge-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.chip { font: inherit; font-size: 0.875rem; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid #bfe3cd; background: var(--green-100); color: var(--green-900); cursor: pointer; }
+.segmented button { flex: 1; }
+.match { color: var(--green-700); font-weight: 600; }
+.meal .explain { margin-bottom: 0.75rem; }
+.ingredients, .steps-list { padding-left: 1.2rem; font-size: 0.925rem; margin: 0.5rem 0; }
+
+.day.past { opacity: 0.55; }
+.day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.slots { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.slot { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); justify-items: start; align-items: start; }
+.slot-name { color: var(--muted); font-size: 0.875rem; padding-top: 0.15rem; }
+.slot-body { width: 100%; }
+.slot-body summary { cursor: pointer; font-weight: 600; }
+.slot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
+.round { width: 2rem; height: 2rem; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 700; line-height: 1; cursor: pointer; }
+.round:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.grocery { border-bottom: 1px solid var(--line); }
+.grocery:last-child { border-bottom: 0; }
+.grocery .g-name { flex: 1; }
+.grocery:has(input:checked) { opacity: 0.55; text-decoration: line-through; }
+
+#dialog-add, #dialog-pick { text-align: left; }
+.pick-list { list-style: none; margin: 0 0 1rem; padding: 0; max-height: 55vh; overflow-y: auto; }
+#grocery-full > .day-head { margin-bottom: 1rem; align-items: center; }
+#grocery-full > .day-head p { margin: 0; }
+@media (max-width: 480px) { .slot { grid-template-columns: 1fr; gap: 0.15rem; } }

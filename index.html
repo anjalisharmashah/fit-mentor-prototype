@@ -19,6 +19,13 @@
     </div>
   </header>
 
+  <nav id="tabs" class="tabs" aria-label="Main" hidden>
+    <button type="button" data-tab="today"><span aria-hidden="true">📈</span>Today</button>
+    <button type="button" data-tab="meals"><span aria-hidden="true">🍳</span>Meals</button>
+    <button type="button" data-tab="week"><span aria-hidden="true">📅</span>Week</button>
+    <button type="button" data-tab="groceries"><span aria-hidden="true">🛒</span>Groceries</button>
+  </nav>
+
   <main id="app">
 
     <!-- 1. Welcome + disclaimer (S-9) -->
@@ -31,6 +38,7 @@
         <ul class="ticks">
           <li>Personal daily targets, explained in plain English</li>
           <li>A progress chart that shows your real weekly trend</li>
+          <li>Meal ideas from your fridge, a weekly plan and a grocery list</li>
           <li>Maintenance mode when you reach your goal</li>
           <li>Private: your data never leaves this browser</li>
         </ul>
@@ -167,7 +175,7 @@
     <section id="screen-prefs" class="screen" hidden>
       <div class="steps" aria-label="Step 3 of 3"><span class="on"></span><span class="on"></span><span class="on"></span></div>
       <h2>Your food preferences</h2>
-      <p class="muted">Meal ideas (coming soon) will always respect these. Allergies are treated as strict rules.</p>
+      <p class="muted">Your meal ideas and weekly plan always respect these. Allergies are treated as strict rules.</p>
       <form id="form-prefs" class="card" novalidate>
         <label class="field">
           <span>Diet type</span>
@@ -224,6 +232,7 @@
     <!-- 5. Plan / dashboard -->
     <section id="screen-dashboard" class="screen" hidden>
       <div id="messages" aria-live="polite"></div>
+      <div id="grocery-reminder" hidden></div>
 
       <div class="dash-header">
         <div>
@@ -293,7 +302,118 @@
         <button type="button" class="setting danger" id="btn-delete"><span>🗑️ Delete all my data</span><span aria-hidden="true">›</span></button>
       </div>
     </section>
+
+    <!-- 6. Meals: ideas from your fridge -->
+    <section id="screen-meals" class="screen" hidden>
+      <div class="card card-soft meals-blocked" hidden>
+        <div class="big-emoji" aria-hidden="true">💚</div>
+        <h2>Let's leave meal planning to your care team</h2>
+        <p>You told us you have kidney disease. Kidney diets need personal limits on things like protein, potassium and salt, which this app can't judge safely, so we've turned meal ideas off.</p>
+        <p>Your doctor or a renal dietitian can give you a plan that's right for you.</p>
+      </div>
+      <div class="meals-content">
+        <h2>What's in your fridge?</h2>
+        <form id="form-fridge" class="card" novalidate>
+          <label class="field">
+            <span>Type what you have, separated by commas</span>
+            <input type="text" name="fridge" placeholder="e.g. chicken, spinach, eggs, rice" autocomplete="off">
+          </label>
+          <p class="hint" id="fridge-unknown" role="status" hidden></p>
+          <div id="fridge-chips" class="fridge-chips"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost btn-small" id="fridge-clear">Clear all</button>
+            <button type="submit" class="btn btn-primary">Find meals</button>
+          </div>
+        </form>
+        <div id="meals-notes"></div>
+        <div class="segmented segmented-wide" id="meal-filter" role="group" aria-label="Type of meal">
+          <button type="button" data-filter="breakfast">Breakfast</button>
+          <button type="button" data-filter="main">Lunch / dinner</button>
+          <button type="button" data-filter="snack">Snacks</button>
+        </div>
+        <div id="meal-list" class="mt"></div>
+        <p class="small muted">All nutrition numbers are estimates based on typical ingredients.</p>
+      </div>
+    </section>
+
+    <!-- 7. Week plan -->
+    <section id="screen-week" class="screen" hidden>
+      <div class="card card-soft meals-blocked" hidden>
+        <div class="big-emoji" aria-hidden="true">💚</div>
+        <h2>Let's leave meal planning to your care team</h2>
+        <p>You told us you have kidney disease. Kidney diets need personal limits on things like protein, potassium and salt, which this app can't judge safely, so we've turned meal ideas off.</p>
+        <p>Your doctor or a renal dietitian can give you a plan that's right for you.</p>
+      </div>
+      <div class="meals-content">
+        <h2>Your week</h2>
+        <div class="card">
+          <label class="field">
+            <span>Week starts on</span>
+            <input type="date" id="week-start">
+          </label>
+          <button type="button" class="btn btn-primary btn-block" id="btn-fill">✨ Plan my week for me</button>
+          <p class="small muted mt">Uses your targets, food preferences and what's in your fridge. You can swap anything.</p>
+        </div>
+        <div id="week-notes"></div>
+        <div id="week-protein"></div>
+        <div id="week-days"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-clear-week">Clear week</button>
+          <button type="button" class="btn btn-primary" id="btn-to-groceries">Make my grocery list</button>
+        </div>
+        <p class="small muted mt">All nutrition numbers are estimates.</p>
+      </div>
+    </section>
+
+    <!-- 8. Grocery list -->
+    <section id="screen-groceries" class="screen" hidden>
+      <div class="card card-soft meals-blocked" hidden>
+        <div class="big-emoji" aria-hidden="true">💚</div>
+        <h2>Let's leave meal planning to your care team</h2>
+        <p>You told us you have kidney disease. Kidney diets need personal limits on things like protein, potassium and salt, which this app can't judge safely, so we've turned meal ideas off.</p>
+        <p>Your doctor or a renal dietitian can give you a plan that's right for you.</p>
+      </div>
+      <div class="meals-content">
+        <h2>Grocery list</h2>
+        <div id="grocery-empty" class="card card-soft">
+          <p>Your list builds itself from your weekly plan. Plan some meals first.</p>
+          <button type="button" class="btn btn-primary" data-tab="week">Plan my week</button>
+        </div>
+        <div id="grocery-full" hidden>
+          <div class="day-head">
+            <p id="grocery-summary" role="status"></p>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-share">📤 Copy or share list</button>
+          </div>
+          <div id="grocery-fresh"></div>
+          <div id="grocery-list"></div>
+          <div class="card" id="grocery-have">
+            <h3>🏠 You said you have these</h3>
+            <p class="small muted">Check you have enough for the week.</p>
+            <ul class="history" id="grocery-have-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <dialog id="dialog-add" aria-labelledby="add-title">
+    <h2 id="add-title"></h2>
+    <form method="dialog">
+      <label class="field"><span>Day</span><select name="day"></select></label>
+      <label class="field"><span>Meal</span><select name="slot"></select></label>
+      <p class="small muted" id="add-replace" hidden></p>
+      <div class="actions">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-primary" value="add">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-pick" aria-labelledby="pick-title">
+    <h2 id="pick-title"></h2>
+    <ul id="pick-list" class="pick-list"></ul>
+    <form method="dialog"><button class="btn btn-ghost btn-block">Cancel</button></form>
+  </dialog>
 
   <!-- Celebration when the goal is reached (7.4) -->
   <dialog id="celebrate">

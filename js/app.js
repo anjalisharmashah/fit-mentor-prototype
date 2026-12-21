@@ -6,6 +6,7 @@ import {
   todayISO, daysBetween, checkEligibility, validateGoal, computePlan,
   upsertEntry, sevenDayAverage, weeklyTrend, trendSeries, evaluateProgress,
 } from './calc.js';
+import { initMeals } from './meals.js';
 
 // ---------- Saved data (stays in this browser only) ----------
 
@@ -22,6 +23,9 @@ const defaultState = () => ({
   log: [], // [{ date: 'YYYY-MM-DD', kg }]
   plan: null, // { mode, basisWeightKg, maintenanceStart, rampFromKcal, adjustKcal, rangeStatus }
   messages: [], // notices waiting on the dashboard
+  fridge: [], // ingredient ids the user has at home
+  mealPlan: null, // { start, days: [{ breakfast: { id, scale } | null, ... } x 7] }
+  groceryTicks: {}, // { ingredientId: grams already bought }
 });
 
 function loadState() {
@@ -53,11 +57,19 @@ function showError(id, message) {
   el.hidden = !message;
 }
 
+const TABS = { today: 'screen-dashboard', meals: 'screen-meals', week: 'screen-week', groceries: 'screen-groceries' };
+
 let editing = false; // true when a form was opened from the dashboard
 
 function show(screenId) {
   $$('.screen').forEach((s) => { s.hidden = s.id !== screenId; });
   $('#topbar-units').hidden = screenId !== 'screen-dashboard';
+  const tab = Object.keys(TABS).find((t) => TABS[t] === screenId);
+  $('#tabs').hidden = !tab;
+  $$('#tabs [data-tab]').forEach((b) => {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
 }
 
@@ -571,6 +583,7 @@ function renderDashboard() {
   $('#btn-maintain').hidden = p.mode === 'maintenance';
 
   renderMessages();
+  meals.renderReminder();
   renderStats();
   renderChart();
   renderHistory();
@@ -578,12 +591,30 @@ function renderDashboard() {
 
 function openDashboard() {
   editing = false;
+  meals.recheckPlan(); // S-6: preferences may have just changed
   const logForm = $('#form-log');
   logForm.date.value = todayISO();
   logForm.date.max = todayISO();
   show('screen-dashboard');
   renderDashboard();
 }
+
+// ---------- Tabs: Today, Meals, Week, Groceries ----------
+
+const meals = initMeals({ state: () => state, save, plan: () => currentPlan(), openTab });
+
+function openTab(name) {
+  if (name === 'today') return openDashboard();
+  show(TABS[name]);
+  if (name === 'meals') meals.renderMeals();
+  if (name === 'week') meals.renderWeek();
+  if (name === 'groceries') meals.renderGroceries();
+}
+
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-tab]')?.dataset.tab;
+  if (tab) openTab(tab);
+});
 
 // Log a weigh-in.
 $('#form-log').addEventListener('submit', (e) => {
@@ -655,7 +686,7 @@ $('#btn-export').addEventListener('click', () => {
 });
 
 $('#btn-delete').addEventListener('click', () => {
-  const ok = window.confirm('Delete all your Meal Mentor data from this browser? This includes your profile and every weigh-in, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
+  const ok = window.confirm('Delete all your Meal Mentor data from this browser? This includes your profile, every weigh-in and your meal plan, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
   if (!ok) return;
   localStorage.removeItem(STORAGE_KEY);
   window.location.reload();

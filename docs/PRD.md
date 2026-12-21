@@ -4,8 +4,8 @@
 |---|---|
 | **Product** | Meal Mentor |
 | **Author** | Product Manager: Anjali Sharma |
-| **Status** | v0.3 (v1 built) |
-| **Last updated** | 20 December 2026 |
+| **Status** | v0.4 (v2.0 built, AI chat next) |
+| **Last updated** | 21 December 2026 |
 
 ---
 
@@ -87,7 +87,7 @@ Working professionals who want to lose weight usually know they should "eat bett
 | Priority | Features |
 |---|---|
 | **Must have (v1)** | Profile + calculator, safety limits, food preferences and allergies, weight tracker + chart, kg/lb unit toggle, maintenance mode, medical disclaimer |
-| **Should have (v2)** | AI fridge-to-meal chat, weekly meal plan, auto grocery list |
+| **Should have (v2)** | v2.0: fridge-to-meal ideas, weekly meal plan, auto grocery list. v2.1: AI meal chat |
 | **Could have (v3)** | Own recipes, calendar export + reminders, food log, streaks |
 | **Won't have (for now)** | User accounts and cloud sync, barcode scanning, wearable or fitness-tracker integration, a native mobile app, social features |
 
@@ -157,17 +157,30 @@ Working professionals who want to lose weight usually know they should "eat bett
 
 **Starting a new goal:** the user can set a new, lower goal only if it still meets S-3 (BMI ≥ 18.5).
 
-### 7.5 AI meal planner (v2)
-- Chat where the user lists ingredients in their fridge
-- The AI suggests 2–3 meals with an estimated calorie and macro breakdown per serving
-- The AI always respects allergies, dislikes, diet type and the remaining daily targets
-- The user can save a suggestion to their weekly plan
+### 7.5 Meal ideas from the fridge (v2.0)
 
-### 7.6 Weekly meal plan and grocery list (v2)
-- 7-day grid (breakfast, lunch, dinner, snack)
-- "Finalize week" creates a grocery list grouped by store section (produce, dairy, pantry, and so on)
-- The user can tick off items they already have
+v2 ships in two steps: **v2.0** uses a built-in recipe collection and fixed rules (no AI and no running costs). **v2.1** adds the AI chat on top.
+
+- The user types what they have; the app matches it to ingredients and lists anything it doesn't recognise
+- Recipes that use the most of the fridge come first, with "still need" shown for each one
+- Each recipe shows estimated calories and macros, ingredients, steps, food-safety tips and the allergens it contains
+- Allergens, diet type and nutrition are always calculated from the ingredients, never typed by hand on a recipe
+- Allergies are matched cautiously ("milk" also hides yogurt and cheese); dislikes are matched narrowly (disliking olives doesn't hide olive oil)
+- An allergy the app doesn't recognise shows a clear warning; it is never silently ignored
+
+### 7.6 Weekly meal plan and grocery list (v2.0)
+- 7 days of breakfast, lunch, dinner and snack, with a start date the user chooses
+- "Plan my week for me" fills empty meals to match the calorie and protein targets, uses fridge food first and reuses ingredients. Meals the user picked are never changed
+- Portions can be adjusted in steps of 0.25; every meal can be swapped or removed
+- A fully planned day below the safe minimum (S-1) shows a warning with a one-tap fix
+- The grocery list builds itself, grouped by store section, with amounts, the day each item is first needed, and what the user already has
+- The Today tab reminds the user about items needed by tomorrow
 - The list can be copied or shared, for example to WhatsApp
+
+### 7.6a AI meal chat (v2.1, next)
+- Chat where the user describes what they have or fancy, in their own words
+- The AI may only suggest meals built from ingredients in the app's own table, so the same allergy check runs on every answer before it is shown (S-6)
+- Needs a small server to keep the API key secret, and a limit on requests per user
 
 ### 7.7 Own recipes, calendar and reminders (v3)
 - Add a recipe (ingredients + servings); the app estimates its nutrition and labels it an *estimate*
@@ -188,11 +201,12 @@ Safety requirements override every other feature. If a feature conflicts with on
 | S-3 | Goal weight cannot be set below a **BMI of 18.5**. Users already below 18.5 cannot start a weight-loss plan and see a supportive message instead | Prevents setting unhealthy targets |
 | S-4 | Users **under 18**, or who say they are **pregnant or breastfeeding**, are not given a deficit plan and are advised to speak to a doctor | These groups have different nutritional needs |
 | S-5 | Onboarding asks about conditions such as diabetes, kidney disease, heart disease or a history of eating disorders. Diabetes, heart or kidney disease show a "please check with your doctor" message, and for kidney disease the high-protein target is replaced with standard guidance (0.8 g/kg). **A current or past eating disorder blocks the weight-loss plan entirely**, with a supportive message pointing to professional help | High protein can be harmful with kidney disease, and some medications change dietary needs. Calorie targets and weigh-ins can trigger relapse in eating disorders |
-| S-6 | **Allergies are hard rules.** The AI must never suggest a meal containing a listed allergen, and the app re-checks AI output against the allergen list before showing it | AI models can make mistakes, so they need a safety net |
+| S-6 | **Allergies are hard rules.** The AI must never suggest a meal containing a listed allergen, and the app re-checks AI output against the allergen list before showing it. The same check runs again whenever preferences change, so meals already in the plan are removed if they become unsafe | AI models can make mistakes, and people discover new allergies, so there needs to be a safety net |
 | S-7 | All AI nutrition numbers are labelled **"estimate"**, and the AI does not give medical advice | AI can be wrong |
 | S-8 | **Supportive language only:** no shame, no "bad food" labels, no punishing messages after a weight gain. If a user logs a sudden drop (more than 2 kg in a week), the app gently checks in instead of celebrating | Reduces eating-disorder risk |
 | S-9 | A clear disclaimer on first launch and in the footer: *Meal Mentor is not medical advice.* | Sets honest expectations |
 | S-10 | Once the goal is reached, the app **switches to maintenance mode** and stops the calorie deficit (see 7.4). It never pushes the user to keep losing weight past their goal | Stops "just a little more" weight loss from becoming unhealthy |
+| S-11 | **Kidney disease turns meal ideas off**, with a message pointing to a doctor or renal dietitian | Kidney diets need personal limits on protein, potassium and salt that the app can't judge |
 
 ### Privacy
 - **v1:** all data stays in the user's own browser (local storage). Nothing is sent to a server, and there are no accounts.
@@ -251,7 +265,8 @@ Celebration → Maintenance mode
 | Version | Theme | Key features |
 |---|---|---|
 | **v1** | Foundation | Calculator, safety rules, preferences, progress tracker, kg/lb toggle, maintenance mode |
-| **v2** | Smart planner | AI fridge chat, weekly plan, grocery list |
+| **v2.0** | Smart planner | Meal ideas from the fridge, weekly plan, grocery list with reminders |
+| **v2.1** | AI chat | Ask for meals in your own words, checked by the same allergy rules |
 | **v3** | Personal and connected | Own recipes, calendar + reminders, food log, streaks |
 
 ---
@@ -286,3 +301,8 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 | 20 Dec 2026 | Added an "I'm happy at my current weight" button that switches to maintenance at any time | Users should never feel pushed to keep losing weight |
 | 20 Dec 2026 | Below the maintenance range, the app *suggests* +150 kcal and the user taps to accept (up to +450) | The user stays in control; no silent changes to their plan |
 | 20 Dec 2026 | v1 built: 25 automated tests cover the formulas and every safety rule | Safety rules must be proven, not just written down |
+| 21 Dec 2026 | Split v2 into **v2.0 (rules and recipes)** and **v2.1 (AI chat)** | Delivers most of the value now, with no running costs, and gives the AI a tested safety check to sit behind |
+| 21 Dec 2026 | Allergens are stored on ingredients, not recipes | A hand-written "nut-free" label can be forgotten; a calculated one can't |
+| 21 Dec 2026 | Kidney disease turns meal ideas off (new rule S-11) | The app can't judge potassium, salt or protein limits safely |
+| 21 Dec 2026 | The planner reuses ingredients across the week | A test week needed 44 grocery items, too many for a busy person; now about 24 to 27 on average |
+| 21 Dec 2026 | Tell the user when their plan is short on protein | Vegan plans average about 73 g against a 102 g target for Priya; better to be honest than hide it |
