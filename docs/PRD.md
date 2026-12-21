@@ -335,3 +335,4 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 | 21 Dec 2026 | Calendar events contain no health information | Colleagues may be able to see a work calendar |
 | 21 Dec 2026 | Own ingredients need a "label checked" confirmation | An unchecked food would be a gap in the allergy filter (S-6) |
 | 21 Dec 2026 | Calendar file instead of a Google Calendar connection | Works with every calendar, needs no login or permission, and costs nothing |
+| 21 Dec 2026 | An empty grocery list can plan the week in place | Found by the PM while testing: "Plan my week" only opened the Week tab, which felt like a wrong redirect |

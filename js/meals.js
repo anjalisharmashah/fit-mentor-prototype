@@ -313,12 +313,21 @@ export function initMeals(app) {
     renderWeek();
   });
 
-  $('#btn-fill').addEventListener('click', () => {
+  function planWeek() {
     const s = app.state();
     removedNotice = [];
     s.mealPlan = fillWeek(ensureWeek(), { plan: app.plan(), rules: rules(), fridge: s.fridge, seed: Date.now() % 100000 });
     app.save();
-    renderWeek();
+  }
+
+  $('#btn-fill').addEventListener('click', () => { planWeek(); renderWeek(); });
+
+  // From an empty grocery list: plan the week and stay here, so the list appears straight away.
+  $('#btn-plan-list').addEventListener('click', () => {
+    planWeek();
+    renderGroceries();
+    $('#grocery-none').hidden = currentList().length > 0;
+    app.onProgress?.();
   });
 
   $('#btn-clear-week').addEventListener('click', () => {

@@ -453,8 +453,10 @@
       <div class="meals-content">
         <h2>Grocery list</h2>
         <div id="grocery-empty" class="card card-soft">
-          <p>Your list builds itself from your weekly plan. Plan some meals first.</p>
-          <button type="button" class="btn btn-primary" data-tab="week">Plan my week</button>
+          <p>Your grocery list is empty because your week has no meals yet.</p>
+          <p class="small muted" id="grocery-none" role="status" hidden>We couldn't find meals that fit your food preferences. Try adding your own recipe on the Meals tab.</p>
+          <button type="button" class="btn btn-primary" id="btn-plan-list">✨ Plan my week and make the list</button>
+          <p class="mt"><button type="button" class="link" data-tab="week">I'll choose the meals myself</button></p>
         </div>
         <div id="grocery-full" hidden>
           <div class="day-head">
