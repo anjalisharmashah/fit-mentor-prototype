@@ -1,0 +1,11 @@
+# Mac system files
+.DS_Store
+
+# Old Notion import files (the live hub is in Notion)
+notion/
+
+# Tools and secrets (never upload these)
+node_modules/
+.env
+.env.*
+*.log
