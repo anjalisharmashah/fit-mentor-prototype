@@ -5,6 +5,7 @@ import { INGREDIENTS } from '../js/foods.js';
 import {
   buildRules, setOwnIngredients, setSavedMeals, allowedRecipes, isAllowed, recipeById, recipeNutrition, recipeAllergens,
   createWeek, fillWeek, removeDisallowed, matchAllergy, groceryList, parseFridge,
+  stillNeeded, dayTotals, proteinShort, PROTEIN_OK,
 } from '../js/planner.js';
 import { checkOwnIngredient, checkOwnRecipe, whyHidden } from '../js/own-recipes.js';
 import { buildCalendar, shoppingReminders, validTime } from '../js/calendar.js';
@@ -226,4 +227,45 @@ test('"Plan my week" can use own recipes', () => {
   assert.ok(used > 5, `${used}`);
   assert.equal(recipeById('own-9'), recipe);
   reset();
+});
+
+// ---------- Fixes found by trying the app as a new user (22 Dec 2026) ----------
+
+test('food you have covers today and tomorrow; later meals still go on the list', () => {
+  const w = createWeek('2026-12-22');
+  for (let i = 0; i < 7; i++) w.days[i].breakfast = { id: 'spinach-omelette', scale: 1 };
+  const eggs = groceryList(w, { fridge: ['egg'], from: '2026-12-22' }).find((i) => i.id === 'egg');
+  const perDay = groceryList(w).find((i) => i.id === 'egg').grams / 7;
+  assert.equal(eggs.inFridge, true);
+  assert.equal(eggs.have, false, 'a week of eggs is not hidden just because you said you have eggs');
+  assert.ok(Math.abs(eggs.haveGrams - perDay * 2) < 0.01);
+  assert.ok(Math.abs(eggs.grams - perDay * 5) < 0.01);
+  assert.equal(eggs.firstDate, '2026-12-24');
+  assert.equal(stillNeeded([eggs], {}).length, 1);
+  assert.equal(stillNeeded([eggs], { egg: eggs.grams }).length, 0, 'ticking it means you have enough');
+  const eggReminder = shoppingReminders(w, { fridge: ['egg'], today: '2026-12-22' }).find((r) => r.items.some((i) => i.id === 'egg'));
+  assert.equal(eggReminder.neededOn, '2026-12-24', 'reminded to buy more eggs before they run out');
+});
+
+test('food you have that is only needed today or tomorrow, and pantry basics, stay off the list', () => {
+  const w = createWeek('2026-12-22');
+  w.days[1].lunch = { id: 'chicken-quinoa', scale: 1 };
+  w.days[6].lunch = { id: 'chicken-quinoa', scale: 1 };
+  const list = groceryList(w, { fridge: ['quinoa', 'oliveOil'], from: '2026-12-22' });
+  const quinoa = list.find((i) => i.id === 'quinoa');
+  assert.equal(quinoa.have, false);
+  assert.equal(quinoa.firstDate, '2026-12-28');
+  assert.equal(groceryList(w, { fridge: ['quinoa'], from: '2026-12-27' }).find((i) => i.id === 'quinoa').have, true);
+  const oil = list.find((i) => i.id === 'oliveOil');
+  if (oil) assert.equal(oil.have, true);
+});
+
+test('"On target" needs enough protein as well as calories', () => {
+  const plan = { proteinG: 106 };
+  const day = { breakfast: { id: 'spinach-omelette', scale: 1 }, lunch: null, dinner: null, snack: null };
+  const p = dayTotals(day).protein;
+  assert.equal(proteinShort(day, { proteinG: p / 0.95 }), false);
+  assert.equal(proteinShort(day, { proteinG: p / 0.85 }), true);
+  assert.equal(PROTEIN_OK, 0.9);
+  assert.ok(plan.proteinG * PROTEIN_OK > 90, 'the 90 g day found in testing is now flagged against a 106 g target');
 });

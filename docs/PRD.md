@@ -5,7 +5,7 @@
 | **Product** | Meal Mentor |
 | **Author** | Product Manager: Anjali Sharma |
 | **Status** | v0.7 (v3 live; v2.1 AI chat is a local demo, not on the live site) |
-| **Last updated** | 21 December 2026 |
+| **Last updated** | 22 December 2026 |
 
 ---
 
@@ -344,3 +344,5 @@ The PM will watch **3 people** use the live app, following [usability-test-guide
 | 21 Dec 2026 | Own ingredients need a "label checked" confirmation | An unchecked food would be a gap in the allergy filter (S-6) |
 | 21 Dec 2026 | Calendar file instead of a Google Calendar connection | Works with every calendar, needs no login or permission, and costs nothing |
 | 21 Dec 2026 | An empty grocery list can plan the week in place | Found by the PM while testing: "Plan my week" only opened the Week tab, which felt like a wrong redirect |
+| 22 Dec 2026 | Food you say you have counts for **today and tomorrow only**; anything needed later goes on the grocery list | Found by the PM: typing "eggs" hid 18 eggs from the list. The fridge list has no amounts, so assuming a whole week's worth was too optimistic |
+| 22 Dec 2026 | A day is "On target" only if protein is at least 90% of the target, as well as calories | Found by the PM: a day with 90 g of a 106 g protein target said "On target" |

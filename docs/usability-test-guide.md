@@ -123,10 +123,7 @@ What would stop them using it:
 
 Before the first test, write down what you think will go wrong. Afterwards, compare. Being wrong is useful: it shows what you learned from users.
 
-These two came from trying the tasks as Sam on the live site on 21 December 2026. They are guesses, **not findings**:
-
-- **"I have eggs" can hide a big shop.** After typing eggs, spinach and rice, Sam's week needed 18 eggs and 690 g of spinach. The app listed them under "You said you have these", not in the shopping list. Will people notice they may need to buy more?
-- **"On target" may be unclear.** A day with 90 g of protein says "On target", although Sam's protein target is 106 g. Will people ask why?
+Example: trying the tasks as Sam on 21 December 2026, I guessed that people wouldn't notice the app hiding 18 eggs from the shopping list, or would wonder why a day low on protein said "On target". Both were fixed on 22 December 2026, so testers won't see them.
 
 My own guesses:
 -

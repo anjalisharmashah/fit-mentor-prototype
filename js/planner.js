@@ -225,6 +225,10 @@ export function dayStatus(day, plan) {
   return 'onTrack';
 }
 
+// "On target" must mean protein too, not only calories: a day under 90% of the protein target says so.
+export const PROTEIN_OK = 0.9;
+export const proteinShort = (day, plan) => dayTotals(day).protein < plan.proteinG * PROTEIN_OK;
+
 export function bestScale(recipe, slot, targetKcal) {
   const want = targetKcal * SLOT_SHARE[slot];
   const base = recipeNutrition(recipe).kcal;
@@ -347,8 +351,13 @@ export function formatAmount(id, grams) {
 }
 
 // `from` skips days that have already passed.
+// The fridge list has no amounts, so food you have is counted for meals up to the end of tomorrow.
+// Anything needed later goes on the list too, in case you run out. Pantry basics count as covered.
+export const FRIDGE_DAYS = 2;
+
 export function groceryList(week, { fridge = [], from = week.start } = {}) {
   const items = {};
+  const coverUntil = addDays(from, FRIDGE_DAYS - 1);
   week.days.forEach((day, i) => {
     const date = addDays(week.start, i);
     if (date < from) return;
@@ -356,14 +365,26 @@ export function groceryList(week, { fridge = [], from = week.start } = {}) {
       const recipe = day[slot] && recipeById(day[slot].id);
       if (!recipe) continue;
       for (const [id, grams] of Object.entries(recipe.items)) {
-        const it = items[id] ??= { id, name: INGREDIENTS[id].name, section: INGREDIENTS[id].section, grams: 0, firstDate: date, lastDate: date, perishable: !!INGREDIENTS[id].perishable, have: fridge.includes(id) };
-        it.grams += grams * day[slot].scale;
-        it.lastDate = date;
+        const ing = INGREDIENTS[id];
+        const inFridge = fridge.includes(id);
+        const it = items[id] ??= { id, name: ing.name, section: ing.section, grams: 0, haveGrams: 0, firstDate: null, lastDate: null, perishable: !!ing.perishable, inFridge };
+        const g = grams * day[slot].scale;
+        if (inFridge && (date <= coverUntil || ing.section === 'pantry')) it.haveGrams += g;
+        else {
+          it.grams += g;
+          it.firstDate ??= date;
+          it.lastDate = date;
+        }
       }
     }
   });
   return Object.values(items)
-    .map((it) => ({ ...it, amount: it.section === 'pantry' ? 'a little' : formatAmount(it.id, it.grams) }))
+    .map((it) => ({
+      ...it,
+      have: it.grams < 0.5,
+      amount: it.section === 'pantry' ? 'a little' : formatAmount(it.id, it.grams),
+      haveAmount: it.section === 'pantry' ? 'a little' : formatAmount(it.id, it.haveGrams),
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

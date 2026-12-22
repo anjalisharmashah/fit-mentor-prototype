@@ -5,7 +5,7 @@
 Meal Mentor is a safety-first weight-loss web app for busy working professionals. It works out your daily calorie, protein, carb, fat and fiber targets, turns what's in your fridge into a weekly meal plan and grocery list, tracks your weight, and switches to a maintenance plan when you reach your goal.
 
 🔗 **Live app:** [anjalisharmashah.github.io/meal-mentor](https://anjalisharmashah.github.io/meal-mentor/)
-📄 **Product docs:** [PRD](docs/PRD.md) · [User interview guide](docs/user-research-guide.md) · [User test kit](docs/usability-test-guide.md)
+📄 **Product docs:** [Case study](docs/case-study.md) · [PRD](docs/PRD.md) · [User interview guide](docs/user-research-guide.md) · [User test kit](docs/usability-test-guide.md)
 
 > ⚠️ Meal Mentor gives estimates for healthy adults. It is **not medical advice**.
 
@@ -111,7 +111,7 @@ To use the real AI (this costs money), run `npm install`, copy `env.example` to 
 npm test
 ```
 
-88 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning, the grocery list, own recipes, the calendar file, the food log and the AI chat's safety checks. No test contacts a real AI.
+91 tests cover the formulas, unit conversions, maintenance mode, allergy filtering, meal planning, the grocery list, own recipes, the calendar file, the food log and the AI chat's safety checks. No test contacts a real AI.
 
 ## Project structure
 
@@ -131,7 +131,7 @@ js/diary.js         Food log and milestones
 js/personal.js      Screens for recipes, calendar, food log and milestones
 server/             Small local server for the chat; keeps the API key off the page
 tests/              Automated tests
-docs/               PRD, user interview guide and user test kit
+docs/               Case study, PRD, user interview guide and user test kit
 ```
 
 **Built with:** plain HTML, CSS and JavaScript, with no frameworks and no tracking.

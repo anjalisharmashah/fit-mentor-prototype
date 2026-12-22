@@ -3,7 +3,7 @@
 import { INGREDIENTS } from './foods.js';
 import {
   SLOTS, SLOT_LABELS, MIN_SCALE, MAX_SCALE, SCALE_STEP, recipeById, recipeNutrition, recipeAllergens, parseFridge,
-  buildRules, isAllowed, allowedRecipes, mealIdeasBlocked, rankByFridge, createWeek, dayTotals, dayStatus,
+  buildRules, isAllowed, allowedRecipes, mealIdeasBlocked, rankByFridge, createWeek, dayTotals, dayStatus, proteinShort,
   setSavedMeals, setOwnIngredients, bestScale, tunePortions, highProteinMeals, fillWeek, removeDisallowed, formatAmount, groceryList, groupBySection, isTicked, stillNeeded, groceryText,
 } from './planner.js';
 import { todayISO, addDays } from './calc.js';
@@ -248,7 +248,9 @@ export function initMeals(app) {
     tooLow: (t, p, i) => `<div class="notice notice-warn small">This day is below your safe minimum of about ${int(Math.min(p.floor, p.targetKcal))} calories. Please add a snack or bigger portions. <button type="button" class="btn btn-primary btn-small" data-tune="${i}">Fix my portions</button></div>`,
     under: (t, p, i) => `<p class="small muted">A little under your target. <button type="button" class="link" data-tune="${i}">Adjust portions</button></p>`,
     over: (t, p, i) => `<p class="small muted">A little over your target, which is fine now and then. <button type="button" class="link" data-tune="${i}">Adjust portions</button></p>`,
-    onTrack: () => '<p class="small match">✅ On target</p>',
+    onTrack: (t, p, i) => (proteinShort(ensureWeek().days[i], p)
+      ? `<p class="small muted">Calories on target, but protein is a bit low: ${int(t.protein)} of ${p.proteinG} g.</p>`
+      : '<p class="small match">✅ On target</p>'),
   };
 
   function renderWeek() {
@@ -405,11 +407,18 @@ export function initMeals(app) {
     $('#grocery-fresh').innerHTML = fresh.length ? `<div class="notice notice-info">🧊 <strong>Keep it safe:</strong> ${esc(names(fresh.map((f) => f.id)))} ${fresh.length === 1 ? 'is' : 'are'} needed more than 2 days from now. Freeze what you won't cook within 1 to 2 days, and always follow the use-by date.</div>` : '';
 
     $('#grocery-list').innerHTML = groupBySection(toBuy).map((g) => `<div class="card"><h3>${g.label}</h3>${g.items.map((it) => `
-      <label class="check grocery"><input type="checkbox" data-tick="${it.id}" ${isTicked(it, s.groceryTicks) ? 'checked' : ''}><span class="g-name">${it.name}<small class="muted"> · needed ${fmtDay(it.firstDate, { weekday: 'short', day: 'numeric' })}</small></span><strong>${it.amount}</strong></label>`).join('')}</div>`).join('');
+      <label class="check grocery"><input type="checkbox" data-tick="${it.id}" ${isTicked(it, s.groceryTicks) ? 'checked' : ''}><span class="g-name">${it.name}<small class="muted"> · needed ${fmtDay(it.firstDate, { weekday: 'short', day: 'numeric' })}${it.inFridge ? ', in case what you have runs out' : ''}</small></span><strong>${it.amount}</strong></label>`).join('')}</div>`).join('');
 
-    const have = list.filter((it) => it.have);
+    // Food at home only covers today and tomorrow (planner.js), so say what that means for each item.
+    const have = list.filter((it) => it.inFridge);
+    const day = (d) => fmtDay(d, { weekday: 'short', day: 'numeric' });
+    const covers = (it) => {
+      if (it.section === 'pantry') return 'You have it';
+      if (it.haveGrams < 0.5) return `Not needed until ${day(it.firstDate)}, so it's on your list`;
+      return `${it.haveAmount} for today and tomorrow${it.have ? '' : `, plus ${it.amount} on your list`}`;
+    };
     $('#grocery-have').hidden = !have.length;
-    $('#grocery-have-list').innerHTML = have.map((it) => `<li><span>${it.name}</span><span><strong>${it.amount}</strong> <button type="button" class="link" data-buy="${it.id}">I need to buy it</button></span></li>`).join('');
+    $('#grocery-have-list').innerHTML = have.map((it) => `<li><span>${it.name}<small class="muted"> · ${covers(it)}</small></span><span><button type="button" class="link" data-buy="${it.id}">I need to buy it all</button></span></li>`).join('');
   }
 
   $('#grocery-list').addEventListener('change', (e) => {
