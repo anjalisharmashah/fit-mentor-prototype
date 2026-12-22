@@ -1,4 +1,4 @@
-// Meal Mentor: nutrition math and safety rules.
+// Fit Mentor: nutrition math and safety rules.
 // Everything in this file is a "pure function": numbers go in, numbers come out.
 // Nothing here touches the screen or saved data, so it can be tested automatically.
 // Rule numbers (S-1, S-2, ...) refer to the safety section of the PRD.

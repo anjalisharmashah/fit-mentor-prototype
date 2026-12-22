@@ -1,4 +1,4 @@
-// Meal Mentor: screens and user interaction.
+// Fit Mentor: screens and user interaction.
 // The math and safety rules live in calc.js; this file connects them to the page.
 import {
   ACTIVITY_LEVELS, PACES, CALORIE_FLOOR, MAINTENANCE_RANGE_KG,
@@ -12,7 +12,7 @@ import { initPersonal } from './personal.js';
 
 // ---------- Saved data (stays in this browser only) ----------
 
-const STORAGE_KEY = 'mealmentor.v1';
+const STORAGE_KEY = 'mealmentor.v1'; // old name on purpose: changing it would wipe everyone's saved data
 
 const defaultState = () => ({
   version: 1,
@@ -106,7 +106,7 @@ $('#btn-start').addEventListener('click', () => {
 
 const BLOCKER_TEXT = {
   under18: {
-    title: 'Meal Mentor is designed for adults',
+    title: 'Fit Mentor is designed for adults',
     body: "<p>Growing bodies have different nutritional needs, so we don't create weight-loss plans for anyone under 18.</p><p>A doctor, school nurse or parent/guardian can help you with healthy eating that's right for your age.</p>",
   },
   pregnant: {
@@ -115,7 +115,7 @@ const BLOCKER_TEXT = {
   },
   eatingDisorder: {
     title: 'Thank you for telling us',
-    body: "<p>Calorie targets and weight tracking can be harmful for people with a current or past eating disorder, so Meal Mentor won't create a weight-loss plan for you.</p><p>You deserve support from someone who can be there for you. Please reach out to your doctor or a local eating disorder support service.</p>",
+    body: "<p>Calorie targets and weight tracking can be harmful for people with a current or past eating disorder, so Fit Mentor won't create a weight-loss plan for you.</p><p>You deserve support from someone who can be there for you. Please reach out to your doctor or a local eating disorder support service.</p>",
   },
   underweight: {
     title: "A weight-loss plan wouldn't be safe for you",
@@ -698,13 +698,13 @@ $('#btn-export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `meal-mentor-data-${todayISO()}.json`;
+  a.download = `fit-mentor-data-${todayISO()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
 
 $('#btn-delete').addEventListener('click', () => {
-  const ok = window.confirm('Delete all your Meal Mentor data from this browser? This includes your profile, every weigh-in, your meal plan, recipes and food log, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
+  const ok = window.confirm('Delete all your Fit Mentor data from this browser? This includes your profile, every weigh-in, your meal plan, recipes and food log, and it cannot be undone. Tip: use "Export my data" first if you want a copy.');
   if (!ok) return;
   localStorage.removeItem(STORAGE_KEY);
   window.location.reload();

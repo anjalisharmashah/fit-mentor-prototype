@@ -1,13 +1,15 @@
-# 🥗 Meal Mentor
+# 🥗 Fit Mentor (web prototype)
 
 **Your personal nutrition plan, built from what's already in your fridge.**
 
-Meal Mentor is a safety-first weight-loss web app for busy working professionals. It works out your daily calorie, protein, carb, fat and fiber targets, turns what's in your fridge into a weekly meal plan and grocery list, tracks your weight, and switches to a maintenance plan when you reach your goal.
+Fit Mentor is a safety-first weight-loss web app for busy working professionals. It works out your daily calorie, protein, carb, fat and fiber targets, turns what's in your fridge into a weekly meal plan and grocery list, tracks your weight, and switches to a maintenance plan when you reach your goal.
 
-🔗 **Live app:** [anjalisharmashah.github.io/meal-mentor](https://anjalisharmashah.github.io/meal-mentor/)
+🔗 **Live app:** [anjalisharmashah.github.io/fit-mentor-prototype](https://anjalisharmashah.github.io/fit-mentor-prototype/)
 📄 **Product docs:** [Case study](docs/case-study.md) · [PRD](docs/PRD.md) · [User interview guide](docs/user-research-guide.md) · [User test kit](docs/usability-test-guide.md)
 
-> ⚠️ Meal Mentor gives estimates for healthy adults. It is **not medical advice**.
+> 📱 This is the **web prototype**, formerly called Meal Mentor. The real Fit Mentor app (iPhone app plus backend) is being built in a separate repository.
+
+> ⚠️ Fit Mentor gives estimates for healthy adults. It is **not medical advice**.
 
 ---
 

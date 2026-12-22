@@ -1,8 +1,8 @@
-# Case study: Meal Mentor
+# Case study: Fit Mentor
 
 **A safety-first meal planner for busy people who want to lose weight**
 
-🔗 [Live app](https://anjalisharmashah.github.io/meal-mentor/) · [PRD](PRD.md) · [Code](https://github.com/anjalisharmashah/meal-mentor)
+🔗 [Live app](https://anjalisharmashah.github.io/fit-mentor-prototype/) · [PRD](PRD.md) · [Code](https://github.com/anjalisharmashah/fit-mentor-prototype)
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@
 
 ## The short version
 
-Busy people who want to lose weight don't know their numbers and have no time to plan meals. I built Meal Mentor, which gives each person safe daily targets and turns what's in their fridge into a weekly plan and a shopping list.
+Busy people who want to lose weight don't know their numbers and have no time to plan meals. I built Fit Mentor, which gives each person safe daily targets and turns what's in their fridge into a weekly plan and a shopping list.
 
 I set the safety rules before I built any features. If a feature breaks a safety rule, the rule wins.
 
@@ -73,7 +73,7 @@ The first idea was big: an AI chatbot, a fridge scanner, a calendar and progress
 Most of the value, meals from your fridge and a shopping list, didn't need AI. Building it with rules meant it cost nothing to run. It also gave the AI a tested safety check to sit behind.
 
 **2. The AI only suggests, and the app decides.**
-An AI can miss an allergy or invent a calorie number. In Meal Mentor, the AI only names ingredients and amounts. The app then checks every allergy and diet rule and works out the nutrition itself. The user's weight, health answers and allergy list are never sent to the AI.
+An AI can miss an allergy or invent a calorie number. In Fit Mentor, the AI only names ingredients and amounts. The app then checks every allergy and diet rule and works out the nutrition itself. The user's weight, health answers and allergy list are never sent to the AI.
 
 **3. Allergens belong to ingredients, not recipes.**
 A hand-written "nut-free" label can be forgotten. When allergens are stored on each ingredient, every recipe gets its label worked out automatically, including recipes users add themselves.

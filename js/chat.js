@@ -1,4 +1,4 @@
-// Meal Mentor: the Chat screen. The safety rules live in chat-core.js.
+// Fit Mentor: the Chat screen. The safety rules live in chat-core.js.
 import { MAX_MESSAGE, screenMessage, buildRequest, checkReply, findPreference } from './chat-core.js';
 import { buildRules, bestScale, recipeNutrition } from './planner.js';
 

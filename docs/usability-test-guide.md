@@ -1,4 +1,4 @@
-# Meal Mentor: User Test Kit
+# Fit Mentor: User Test Kit
 
 **Goal:** find out where people get stuck in the app, before building anything new.
 
@@ -31,7 +31,7 @@ Don't send the app link yet. You want to see their first reaction.
 
 ## 3. Before each test
 
-1. Open the app: https://anjalisharmashah.github.io/meal-mentor/
+1. Open the app: https://anjalisharmashah.github.io/fit-mentor-prototype/
 2. If you see old data, open **Today**, scroll to **Settings** and choose **Delete all my data**.
 3. Have Sam's card ready to show or send:
 

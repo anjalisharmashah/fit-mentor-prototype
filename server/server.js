@@ -1,4 +1,4 @@
-// Meal Mentor: small local server. It shows the app and answers the chat.
+// Fit Mentor: small local server. It shows the app and answers the chat.
 // It only listens on this computer, so nobody else can reach it or spend AI credit.
 //   npm start            free demo mode
 //   with a .env file     real AI (see README)
@@ -110,7 +110,7 @@ async function start() {
   const dailyLimit = Number(process.env.CHAT_DAILY_LIMIT) || 50;
   const port = Number(process.env.PORT) || 8080;
   createApp({ client, model, dailyLimit }).listen(port, '127.0.0.1', () => {
-    console.log(`Meal Mentor is running at http://localhost:${port}`);
+    console.log(`Fit Mentor is running at http://localhost:${port}`);
     console.log(client ? `AI chat: ON (${model}), at most ${dailyLimit} messages a day. Messages cost money.` : 'AI chat: demo mode (free, no AI).');
   });
 }

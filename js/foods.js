@@ -1,4 +1,4 @@
-// Meal Mentor: ingredients and recipes.
+// Fit Mentor: ingredients and recipes.
 //
 // SAFETY (S-6): allergens are written on INGREDIENTS only. A recipe's allergens, diet type and
 // nutrition are always worked out from its ingredients (see planner.js), so they can't be

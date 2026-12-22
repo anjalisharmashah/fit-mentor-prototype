@@ -1,4 +1,4 @@
-# Meal Mentor: User Interview Guide
+# Fit Mentor: User Interview Guide
 
 **Goal:** find out whether busy working professionals really struggle with planning healthy meals for weight loss, and what gets in their way.
 
@@ -49,7 +49,7 @@
 12. If you had a magic wand, what is the *one* thing you'd change about how you eat or plan meals?
 13. Is there anyone else you think I should talk to?
 
-**Optional, only at the very end:** briefly describe Meal Mentor and ask, "What would make you *not* use something like this?"
+**Optional, only at the very end:** briefly describe Fit Mentor and ask, "What would make you *not* use something like this?"
 
 ---
 
@@ -76,7 +76,7 @@ Surprising things I heard:
 Best quote (their exact words):
 "..."
 
-Does this support Meal Mentor's main idea? (Yes / Partly / No), and why:
+Does this support Fit Mentor's main idea? (Yes / Partly / No), and why:
 ```
 
 ---

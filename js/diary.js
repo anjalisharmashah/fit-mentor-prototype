@@ -1,4 +1,4 @@
-// Meal Mentor: food log and milestones. Pure functions.
+// Fit Mentor: food log and milestones. Pure functions.
 //
 // SAFETY (S-8): the log never scolds, never praises eating less, and never suggests making up for a
 // bigger day. Milestones reward healthy habits only. None of them depends on weight or calories.

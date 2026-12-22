@@ -1,4 +1,4 @@
-// Meal Mentor: meal planning logic. Pure functions with no page access, so every rule can be tested.
+// Fit Mentor: meal planning logic. Pure functions with no page access, so every rule can be tested.
 import { INGREDIENTS, RECIPES, FOOD_GROUPS, ALLERGY_WORDS, SECTIONS } from './foods.js';
 import { addDays } from './calc.js';
 
@@ -401,6 +401,6 @@ export const stillNeeded = (list, ticks) => list.filter((it) => !it.have && !isT
 
 export function groceryText(list, ticks) {
   const need = stillNeeded(list, ticks);
-  return ['Meal Mentor grocery list', ...groupBySection(need)
+  return ['Fit Mentor grocery list', ...groupBySection(need)
     .map((g) => `\n${g.label}\n${g.items.map((it) => `- ${it.name}: ${it.amount}`).join('\n')}`)].join('\n');
 }

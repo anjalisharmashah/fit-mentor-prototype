@@ -1,4 +1,4 @@
-// Meal Mentor: checks for recipes and ingredients the user adds. Pure functions.
+// Fit Mentor: checks for recipes and ingredients the user adds. Pure functions.
 import { INGREDIENTS, SECTIONS } from './foods.js';
 import { SLOTS, recipeNutrition, isAllowed } from './planner.js';
 import { clean } from './text.js';

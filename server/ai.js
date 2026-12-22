@@ -1,4 +1,4 @@
-// Meal Mentor: talks to Claude. Only used when an API key is set; otherwise the chat runs in demo mode.
+// Fit Mentor: talks to Claude. Only used when an API key is set; otherwise the chat runs in demo mode.
 import { INGREDIENTS } from '../js/foods.js';
 import { SLOTS } from '../js/planner.js';
 
@@ -10,7 +10,7 @@ const PRICES = { 'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], '
 const FOOD_TABLE = Object.entries(INGREDIENTS)
   .map(([id, i]) => `${id}: ${i.name}, ${i.per100[0]} kcal and ${i.per100[1]} g protein per 100 g`).join('\n');
 
-const SYSTEM = `You suggest simple meals inside Meal Mentor, an app for busy working professionals.
+const SYSTEM = `You suggest simple meals inside Fit Mentor, an app for busy working professionals.
 
 Each request lists the ingredient ids this person can eat, what is in their fridge, and their daily calorie and protein targets. For a request about food or cooking, suggest 1 to 3 meals.
 

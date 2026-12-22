@@ -1,4 +1,4 @@
-// Meal Mentor: the Meals, Week and Groceries screens.
+// Fit Mentor: the Meals, Week and Groceries screens.
 // The rules live in planner.js; this file connects them to the page.
 import { INGREDIENTS } from './foods.js';
 import {

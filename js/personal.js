@@ -1,4 +1,4 @@
-// Meal Mentor: the user's own recipes, calendar export, food log and milestones (screens only).
+// Fit Mentor: the user's own recipes, calendar export, food log and milestones (screens only).
 // The rules live in own-recipes.js, calendar.js and diary.js.
 import { INGREDIENTS, SECTIONS } from './foods.js';
 import { SLOTS, SLOT_LABELS, buildRules, allowedRecipes, recipeById, recipeNutrition, bestScale } from './planner.js';
@@ -203,7 +203,7 @@ export function initPersonal(app, meals) {
     app.save();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
-    a.download = `meal-mentor-${s.mealPlan.start}.ics`;
+    a.download = `fit-mentor-${s.mealPlan.start}.ics`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     calDialog.close();

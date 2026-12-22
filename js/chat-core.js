@@ -1,4 +1,4 @@
-// Meal Mentor: AI chat rules. Pure functions shared by the page and the local server.
+// Fit Mentor: AI chat rules. Pure functions shared by the page and the local server.
 //
 // SAFETY: an AI answer is never trusted. It may only name ingredients from foods.js and grams.
 // checkReply() then rejects any meal that breaks this person's rules, and the app works out

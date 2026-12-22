@@ -1,8 +1,8 @@
-# Meal Mentor: Product Requirements Document (PRD)
+# Fit Mentor: Product Requirements Document (PRD)
 
 | | |
 |---|---|
-| **Product** | Meal Mentor |
+| **Product** | Fit Mentor |
 | **Author** | Product Manager: Anjali Sharma |
 | **Status** | v0.7 (v3 live; v2.1 AI chat is a local demo, not on the live site) |
 | **Last updated** | 22 December 2026 |
@@ -11,7 +11,7 @@
 
 ## 1. Summary
 
-Meal Mentor is a web app that helps busy working professionals lose weight safely. It works out each person's daily calorie, protein, carb, fat and fiber targets, tracks their weight over time, and later uses AI to turn the food already in their fridge into meals, a weekly plan and a grocery list that fit those targets.
+Fit Mentor is a web app that helps busy working professionals lose weight safely. It works out each person's daily calorie, protein, carb, fat and fiber targets, tracks their weight over time, and later uses AI to turn the food already in their fridge into meals, a weekly plan and a grocery list that fit those targets.
 
 **One-line pitch:** *Your personal nutrition plan, built from what's already in your fridge.*
 
@@ -224,7 +224,7 @@ Safety requirements override every other feature. If a feature conflicts with on
 | S-6 | **Allergies are hard rules.** The AI must never suggest a meal containing a listed allergen, and the app re-checks AI output against the allergen list before showing it. The same check runs again whenever preferences change, so meals already in the plan are removed if they become unsafe | AI models can make mistakes, and people discover new allergies, so there needs to be a safety net |
 | S-7 | All AI nutrition numbers are labelled **"estimate"**, and the AI does not give medical advice | AI can be wrong |
 | S-8 | **Supportive language only:** no shame, no "bad food" labels, no punishing messages after a weight gain. If a user logs a sudden drop (more than 2 kg in a week), the app gently checks in instead of celebrating | Reduces eating-disorder risk |
-| S-9 | A clear disclaimer on first launch and in the footer: *Meal Mentor is not medical advice.* | Sets honest expectations |
+| S-9 | A clear disclaimer on first launch and in the footer: *Fit Mentor is not medical advice.* | Sets honest expectations |
 | S-10 | Once the goal is reached, the app **switches to maintenance mode** and stops the calorie deficit (see 7.4). It never pushes the user to keep losing weight past their goal | Stops "just a little more" weight loss from becoming unhealthy |
 | S-11 | **Kidney disease turns meal ideas off**, with a message pointing to a doctor or renal dietitian | Kidney diets need personal limits on protein, potassium and salt that the app can't judge |
 
@@ -346,3 +346,6 @@ The PM will watch **3 people** use the live app, following [usability-test-guide
 | 21 Dec 2026 | An empty grocery list can plan the week in place | Found by the PM while testing: "Plan my week" only opened the Week tab, which felt like a wrong redirect |
 | 22 Dec 2026 | Food you say you have counts for **today and tomorrow only**; anything needed later goes on the grocery list | Found by the PM: typing "eggs" hid 18 eggs from the list. The fridge list has no amounts, so assuming a whole week's worth was too optimistic |
 | 22 Dec 2026 | A day is "On target" only if protein is at least 90% of the target, as well as calories | Found by the PM: a day with 90 g of a 106 g protein target said "On target" |
+| 22 Dec 2026 | Product renamed **Fit Mentor**. Repo and live site moved to `fit-mentor-prototype` | Chosen by the PM for the real (mobile) build. Saved data and calendar event IDs keep the old internal name so nobody loses data |
+| 22 Dec 2026 | The real build is a mobile app (React Native with Expo) plus a Node.js backend, in a TypeScript Turborepo monorepo | Chosen with an experienced engineer. This web app stays as the prototype |
+| 22 Dec 2026 | The real app will have **user accounts** | Data must follow the user across devices. Health data on a server brings GDPR duties (see the Fit Mentor accounts plan) |

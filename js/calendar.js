@@ -1,4 +1,4 @@
-// Meal Mentor: makes a calendar file (.ics) for Google, Apple and Outlook calendars. Pure functions.
+// Fit Mentor: makes a calendar file (.ics) for Google, Apple and Outlook calendars. Pure functions.
 //
 // PRIVACY: calendars are often shared at work, so events never mention weight, goals, targets or
 // health. Events are marked private and "free", and they don't block the user's time.
@@ -65,7 +65,7 @@ export function buildCalendar({ week, times = {}, meals = true, shopping = true,
   const events = [];
   // The same meal slot always gets the same id, so importing again can update it instead of adding a copy.
   const event = (uid, date, time, title, notes, alarmMinutes) => events.push([
-    'BEGIN:VEVENT', `UID:${uid}@meal-mentor`, `DTSTAMP:${stampUtc}`, `DTSTART:${stamp(date, time)}`, `DTEND:${plus30(date, time)}`,
+    'BEGIN:VEVENT', `UID:${uid}@meal-mentor`, /* old name on purpose: keeps re-imported events from duplicating */ `DTSTAMP:${stampUtc}`, `DTSTART:${stamp(date, time)}`, `DTEND:${plus30(date, time)}`,
     `SUMMARY:${escapeText(title)}`, `DESCRIPTION:${escapeText(notes)}`, 'CLASS:PRIVATE', 'TRANSP:TRANSPARENT',
     ...(alarmMinutes === null ? [] : ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escapeText(title)}`, `TRIGGER:-PT${alarmMinutes}M`, 'END:VALARM']),
     'END:VEVENT',
@@ -93,6 +93,6 @@ export function buildCalendar({ week, times = {}, meals = true, shopping = true,
       event(`${r.neededOn}-shopping`, r.date, r.time, title, `Needed by ${fmtDay(r.neededOn)}:\n${r.items.map((i) => `- ${i.name}: ${i.amount}`).join('\n')}${tip}`, 0);
     }
   }
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meal Mentor//Meal plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Meal Mentor', ...events.flat(), 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fit Mentor//Meal plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Fit Mentor', ...events.flat(), 'END:VCALENDAR'];
   return { text: `${lines.map(fold).join('\r\n')}\r\n`, count: events.length };
 }
