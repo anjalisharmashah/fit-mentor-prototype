@@ -305,6 +305,14 @@ Before building, the PM will interview **3–5 people who match the persona**, u
 |---|---|---|---|
 | 1 | *to be filled in* | | |
 
+### User tests of v3
+
+The PM will watch **3 people** use the live app, following [usability-test-guide.md](usability-test-guide.md). The results decide what gets fixed or built next.
+
+| # | Tester (no names) | Where they got stuck | Best quote | What we changed |
+|---|---|---|---|---|
+| 1 | *to be filled in* | | | |
+
 ---
 
 ## 15. Decision log
